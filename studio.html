@@ -164,9 +164,11 @@ const STARTERS={
 /* THE EXAMPLE has four things to improve, on purpose */
 const EX={b:{title:"Office Coordinator",org:"Harbour Lane Studio",loc:"Lisbon, Portugal",work:"Hybrid",type:["Full-time","Permanent"],hours:"37.5 hours a week",start:"March",apply:"Send your CV and a short note about yourself to jobs@example.com"},
 s:{about:"You'll keep our small design studio running smoothly, so everyone can focus on their best work. It's a fast-paced office with a kind team.",duties:"Welcome visitors and answer calls and emails\nPlan meetings, travel and team events\nKeep contracts and invoices in order\nLook after supplies and office equipment",must:"Two years of experience in an office job\nConfident with spreadsheets and shared calendars\nNative English speaker",nice:"Basic Portuguese\nExperience in a creative business",offer:"25 days of paid leave\nTwo days a week from home\nA yearly budget for training",us:"We're a team of 18 designing signs and maps for museums, parks and hospitals."}};
-const CORE=Object.keys(KINDS).filter(k=>KINDS[k].core),KEY='job-post',TK='job-post-templates',clone=o=>JSON.parse(JSON.stringify(o));
+const CORE=Object.keys(KINDS).filter(k=>KINDS[k].core),KEY='jobpost-studio',TK='jobpost-studio-templates',clone=o=>JSON.parse(JSON.stringify(o));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+/* The studio keeps its own drafts, apart from the Job Post Builder. Anything saved before the split is copied once */
+try{[['job-post',KEY],['job-post-templates',TK]].forEach(([o,n])=>{const v=localStorage.getItem(o);if(v&&!localStorage.getItem('jobpost-studio-split')&&!localStorage.getItem(n))localStorage.setItem(n,v)});localStorage.setItem('jobpost-studio-split','1')}catch(e){}
 let uid=1;const sec=(k,t)=>({id:uid++,k,h:'',t:t||'',list:!!KINDS[k].list,off:false});
 const make=(b,s)=>({b:Object.assign({title:'',org:'',loc:'',work:'',type:[],hours:'',start:'',cur:'',lo:'',hi:'',per:'per month',pay:'',close:'',apply:'',site:'',posted:''},clone(b||{})),s:[...CORE,...Object.keys(s||{}).filter(k=>!KINDS[k].core)].map(k=>sec(k,s&&s[k]===1?KINDS[k].t:s&&s[k])),tone:0,skip:[]});
 let D=make(EX.b,EX.s),isEx=true,step=0,open=null,ver=0,undo=null,TPL=[];
