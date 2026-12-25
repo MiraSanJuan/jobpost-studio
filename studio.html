@@ -51,7 +51,7 @@ textarea{display:block;resize:vertical;line-height:1.5}
 #msg .chip{text-decoration:none;border:1px solid #849d97;background:#fff;padding:6px 14px}
 .two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px;margin-top:14px}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px 14px;align-items:end;align-content:start}.g>*{grid-column:span 6;min-width:0}.g>.f{grid-column:1/-1}.g>.t{grid-column:span 2}.g>.q{grid-column:span 3}.g>.h{grid-column:span 4}
-.g>.eight{grid-column:span 8}.ws{font-size:.9rem;line-height:1.45;margin-top:4px}
+.ups{align-self:end}.g>.v7{grid-column:span 7}#b-pay{font-size:.9rem;padding-left:8px;padding-right:4px;letter-spacing:-.005em}.g .ckb{display:flex;gap:9px;align-items:center;margin:0;min-height:40px;cursor:pointer}.g .ckb input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--navy)}.g>.v5{grid-column:span 5}.sd{display:flex;gap:7px}.sd input{min-width:0}.sd .chip{flex:none}.g>.eight{grid-column:span 8}.ws{font-size:.9rem;line-height:1.45;margin-top:4px}
 .wf{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0}.wp{border-top:1px solid var(--line);padding:12px 0}.wh .chip{flex:none}.wh{display:flex;justify-content:space-between;align-items:center;gap:12px}.paper .wh h3{margin:0}.wt{color:var(--navy);font-weight:500;margin-top:5px}
 .paper pre.code{font:400 .82rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--mist);border-radius:8px;padding:12px;margin-top:8px;max-height:210px;overflow:auto}
 .need{background:#ffeee2;color:var(--navy);border-radius:9px;padding:10px 14px;margin-bottom:12px;font-weight:500}
@@ -111,7 +111,7 @@ main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
 @media(max-width:860px){.w,main{padding-left:20px;padding-right:20px}.head h1{font-size:2.5rem}.two{grid-template-columns:minmax(0,1fr)}
 .steps{gap:8px 6px}.steps .chip{padding:7px 8px;font-size:.86rem}.steps .sp{flex-basis:100%;height:0}.steps label{font-size:.86rem}.steps select{flex:1;max-width:none;min-width:0}.s2 #jump{display:block}body.later .priv{display:none}
 .g>*,.g>.h{grid-column:1/-1}.g>.t{grid-column:span 4}.g>.q{grid-column:span 6}
-.pv{display:none}.s2 .pv,.s3 .pv{display:flex;order:-1}.g>.eight{grid-column:1/-1}.tabs{overflow-x:auto;gap:16px}.tabs button{white-space:nowrap}.s3 .paper{grid-template-columns:minmax(0,1fr)}.paper canvas{max-height:60dvh}.cc textarea{min-height:260px;flex:none}.wf{grid-template-columns:1fr}#nav2{gap:8px}#nav2 .btn{padding:9px 13px}.paper{padding:20px 18px}
+.pv{display:none}.s2 .pv,.s3 .pv{display:flex;order:-1}.g>.eight,.g>.v5,.g>.v7{grid-column:1/-1}.tabs{overflow-x:auto;gap:16px}.tabs button{white-space:nowrap}.s3 .paper{grid-template-columns:minmax(0,1fr)}.paper canvas{max-height:60dvh}.cc textarea{min-height:260px;flex:none}.wf{grid-template-columns:1fr}#nav2{gap:8px}#nav2 .btn{padding:9px 13px}.paper{padding:20px 18px}
 .bar2{flex-wrap:wrap}.priv{flex-basis:100%;order:2}#nav2{width:100%;justify-content:space-between}
 .ck li{grid-template-columns:1fr}.ck .do{margin-top:6px}}
 html.framed nav,html.framed .home,html.framed .head{display:none}
@@ -133,11 +133,11 @@ html.framed nav,html.framed .home,html.framed .head{display:none}
 const $=i=>document.getElementById(i);
 /* EDIT THE SECTIONS HERE. h = headings [friendly, formal], list = bullet points, ex = grey hint, t = starting text, core = in every new post */
 const KINDS={
-about:{h:["About the job","Job summary"],ex:"Two or three sentences: what the job is and why it matters.",core:1},
-duties:{h:["What you'll do","Main responsibilities"],list:1,ex:"One task on each line\nStart with the most important",core:1},
-must:{h:["What you'll need","Essential requirements"],list:1,ex:"One on each line\nOnly what someone must have on day one",core:1},
-nice:{h:["Nice to have","Desirable requirements"],list:1,ex:"One on each line\nHelpful, but people can apply without it",core:1},
-offer:{h:["What we offer","Benefits"],list:1,ex:"One on each line\nExample: 25 days of paid leave",core:1},
+about:{h:["About the role","About the role"],ex:"Two or three sentences: what the job is and why it matters.",core:1},
+duties:{h:["What you'll do","Key responsibilities"],list:1,ex:"One task on each line\nStart with the most important",core:1},
+must:{h:["What you'll need","Qualifications and experience"],list:1,ex:"One on each line\nOnly what someone must have on day one",core:1},
+nice:{h:["Nice to have","Preferred qualifications"],list:1,ex:"One on each line\nHelpful, but people can apply without it",core:1},
+offer:{h:["What we offer","Compensation and benefits"],list:1,ex:"One on each line\nExample: 25 days of paid leave",core:1},
 us:{h:["About us","About the organisation"],ex:"Who you are and what it's like to work with you.",core:1},
 shifts:{h:["Working hours","Working hours"],n:"Shifts and hours",list:1,ex:"Example: Three evening shifts each week"},
 report:{h:["Who you'll work with","Reporting line"],n:"Team and manager",ex:"Example: You'll report to the operations manager."},
@@ -163,18 +163,20 @@ const STARTERS={
 "Nurse":{about:"You'll give safe, kind care to patients and support their families.",duties:"Assess patients and record their condition\nGive medicines and treatment as prescribed\nWork with doctors and the wider care team\nExplain care clearly to patients and families",must:"Nursing qualification\nCurrent licence or registration to practise here\nClear communication with patients and colleagues",nice:"Experience in a similar unit"},
 "Teacher":{about:"You'll plan and teach lessons that help every student make progress.",duties:"Plan and teach engaging lessons\nAssess students' work and give useful feedback\nCommunicate with families\nWork with colleagues on curriculum and events",must:"Degree in the subject or in education\nTeaching qualification accepted in this country\nExperience managing a classroom",nice:"Experience with this curriculum\nInterest in leading an activity or club",safe:1}};
 /* THE EXAMPLE has four things to improve, on purpose */
-const EX={b:{title:"Office Coordinator",org:"Harbour Lane Studio",loc:"Lisbon, Portugal",work:"Hybrid",type:["Full-time","Permanent"],hours:"37.5 hours a week",start:"March",apply:"Send your CV and a short note about yourself to jobs@example.com"},
+const EX={b:{title:"Office Coordinator",org:"Harbour Lane Studio",loc:"Lisbon, Portugal",work:"Hybrid",type:["Full-time","Permanent"],hours:"37.5 hours a week",start:"As soon as possible",apply:"Send your CV and a short note about yourself to jobs@example.com"},
 s:{about:"You'll keep our small design studio running smoothly, so everyone can focus on their best work. It's a fast-paced office with a kind team.",duties:"Welcome visitors and answer calls and emails\nPlan meetings, travel and team events\nKeep contracts and invoices in order\nLook after supplies and office equipment",must:"Two years of experience in an office job\nConfident with spreadsheets and shared calendars\nNative English speaker",nice:"Basic Portuguese\nExperience in a creative business",offer:"25 days of paid leave\nTwo days a week from home\nA yearly budget for training",us:"We're a team of 18 designing signs and maps for museums, parks and hospitals."}};
 const CORE=Object.keys(KINDS).filter(k=>KINDS[k].core),KEY='jobpost-studio',TK='jobpost-studio-templates',clone=o=>JSON.parse(JSON.stringify(o));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
 /* The studio keeps its own drafts, apart from the Job Post Builder. Anything saved before the split is copied once */
 try{[['job-post',KEY],['job-post-templates',TK]].forEach(([o,n])=>{const v=localStorage.getItem(o);if(v&&!localStorage.getItem('jobpost-studio-split')&&!localStorage.getItem(n))localStorage.setItem(n,v)});localStorage.setItem('jobpost-studio-split','1')}catch(e){}
+/* EDIT THE READY PAY NOTE HERE */
+const PAYNOTE='Salary depends on qualifications and experience';
 let uid=1;const sec=(k,t)=>({id:uid++,k,h:'',t:t||'',list:!!KINDS[k].list,off:false});
-const make=(b,s)=>({b:Object.assign({title:'',org:'',loc:'',work:'',type:[],hours:'',start:'',cur:'',lo:'',hi:'',per:'per month',pay:'',close:'',apply:'',site:'',posted:''},clone(b||{})),s:[...CORE,...Object.keys(s||{}).filter(k=>!KINDS[k].core)].map(k=>sec(k,s&&s[k]===1?KINDS[k].t:s&&s[k])),tone:0,skip:[],caps:{}});
+const make=(b,s)=>({b:Object.assign({title:'',org:'',loc:'',work:'',type:[],hours:'',start:'',cur:'',lo:'',hi:'',per:'per month',pay:PAYNOTE,close:'',apply:'',site:'',posted:''},clone(b||{})),s:[...CORE,...Object.keys(s||{}).filter(k=>!KINDS[k].core)].map(k=>sec(k,s&&s[k]===1?KINDS[k].t:s&&s[k])),tone:1,v:3,skip:[],caps:{}});
 let D=make(EX.b,EX.s),isEx=true,step=0,open=null,ver=0,undo=null,TPL=[];
 const good=d=>d&&d.b&&Array.isArray(d.b.type)&&Array.isArray(d.s)&&d.s.every(x=>x&&KINDS[x.k]&&typeof x.t==='string')&&Array.isArray(d.skip);
-const renum=d=>{d.s.forEach(x=>x.id=uid++);d.b=Object.assign(make().b,d.b);return d};
+const renum=d=>{if(!d.v){d.tone=1;d.v=2}if(d.v<3){if(!(d.b.pay||'').trim())d.b.pay=PAYNOTE;d.v=3}d.s.forEach(x=>x.id=uid++);d.b=Object.assign(make().b,d.b);return d};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(good(s)){D=renum(s);if(!D.caps||typeof D.caps!=='object')D.caps={};isEx=false}}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(TK));if(Array.isArray(s))TPL=s.filter(t=>t&&t.n&&good(t.d))}catch(e){}
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
@@ -188,10 +190,11 @@ const num=s=>parseFloat(String(s).replace(/[^\d.]/g,''));
 const amt=s=>{s=s.trim();return /^\d{4,}$/.test(s)?Number(s).toLocaleString('en-US'):s};
 function pay(){const l=val('lo'),h=val('hi'),c=val('cur'),q=c?(c.length>1?c+' ':c):'';let r='';
  if(l&&h&&l!==h)r=`${q}${amt(l)} to ${amt(h)}`;else if(l&&h)r=q+amt(l);else if(l)r=`From ${q}${amt(l)}`;else if(h)r=`Up to ${q}${amt(h)}`;
- if(r&&D.b.per)r+=' '+D.b.per;const n=val('pay');return r&&n?r+', '+n:r||n}
+ if(r&&D.b.per)r+=' '+D.b.per;const n=val('pay');return r&&n?r+(/^\p{Lu}/u.test(n)?'. ':', ')+n:r||n}
+const startText=()=>date(val('start'))||val('start');
 const date=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${+m[3]} ${'January February March April May June July August September October November December'.split(' ')[m[2]-1]} ${m[1]}`:''};
 const place=()=>{const l=val('loc'),w=D.b.work;return l&&w?`${l} (${w.toLowerCase()})`:l||w};
-const facts=()=>[['Location',place()],['Job type',D.b.type.join(', ')],['Hours',val('hours')],['Pay',pay()],['Start',val('start')],['Apply by',date(D.b.close)]].filter(f=>f[1]);
+const facts=()=>[['Location',place()],['Job type',D.b.type.join(', ')],['Hours',val('hours')],['Pay',pay()],['Start',startText()],['Apply by',date(D.b.close)]].filter(f=>f[1]);
 const applyH=()=>D.tone?'How to apply':'Ready to apply?';
 function plain(){const o=[val('title'),val('org'),'',...facts().map(f=>f.join(': '))];
  live().forEach(x=>o.push('',head(x),...(x.list?lines(x.t).map(l=>'\u2022 '+l):[x.t.trim()])));
@@ -203,10 +206,10 @@ function rich(body){const p=t=>'<p>'+esc(t).replace(/\n/g,'<br>')+'</p>';let o=b
  if(val('apply'))o+=`<h3>${applyH()}</h3>`+p(val('apply'));return o}
 const get=k=>live().find(x=>x.k===k);
 const tag=s=>'#'+s.replace(/\(.*?\)/g,'').split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join('');
-function short(wa){const B=t=>wa?`*${t}*`:t,n=wa?3:5,o=[],T=val('title'),F=D.tone;
- o.push(B((F?'Vacancy: ':"We're hiring: ")+(T||'')).replace(/: (\*?)$/,'$1'));
+function short(wa,noPay){const B=t=>wa?`*${t}*`:t,n=wa?3:5,o=[],T=val('title'),F=D.tone;
+ o.push(B("We're hiring: "+(T||'')).replace(/: (\*?)$/,'$1'));
  const w=[val('org'),place()].filter(Boolean).join(wa?', ':' | ');if(w)o.push(w);
- const t=[D.b.type.join(', '),val('hours')].filter(Boolean).join(', ');if(t)o.push(t);if(pay())o.push('Pay: '+pay());if(val('start'))o.push('Start: '+val('start'));
+ const t=[D.b.type.join(', '),val('hours')].filter(Boolean).join(', ');if(t)o.push(t);if(pay()&&!noPay)o.push('Pay: '+pay());if(val('start'))o.push('Start: '+startText());
  const a=get('about');if(a){let s=lines(a.t).join(' ');if(wa)s=(s.match(/^.*?[.!?\u061f](?=\s|$)/)||[s])[0];o.push('',s)}
  (wa?['must']:['duties','must','offer']).forEach(k=>{const x=get(k);if(x)o.push('',B(head(x)+(wa?':':'')),...lines(x.t).slice(0,n).map(l=>'\u2022 '+l))});
  const ap=val('apply'),c=date(D.b.close);if(ap||c)o.push('',B(applyH()));if(ap)o.push(ap);if(c)o.push('Apply by '+c+'.');
@@ -233,16 +236,19 @@ function paper(){const P=$('paper');P.textContent='';if(step===3){posterView(P);
 function field(k,l,ph,cls,opt){const d=el('div',cls||''),b=el('label','',l),i=el('input');if(opt)b.append(el('i','',' (optional)'));b.htmlFor=i.id='b-'+k;i.value=D.b[k]||'';i.placeholder=ph||'';i.dir='auto';i.maxLength=300;i.autocomplete='off';i.oninput=()=>{D.b[k]=i.value;touch()};d.append(b,i);return d}
 function choose(k,l,opts,cls,multi){const d=el('div',cls||'');d.id='b-'+k;d.tabIndex=-1;d.setAttribute('role','group');d.setAttribute('aria-label',l);d.append(el('span','lb',l));const c=el('div','chips');
  opts.forEach(o=>{const on=()=>multi?D.b[k].includes(o):D.b[k]===o,b=btn('chip',o,()=>{if(multi)D.b[k]=on()?D.b[k].filter(x=>x!==o):opts.filter(x=>x===o||D.b[k].includes(x));else D.b[k]=on()?'':o;touch();[...c.children].forEach((e,i)=>e.setAttribute('aria-pressed',multi?D.b[k].includes(opts[i]):D.b[k]===opts[i]))});b.setAttribute('aria-pressed',on());c.append(b)});d.append(c);return d}
+function startField(){const d=field('start','Start date','','v5'),i=d.querySelector('input'),w=el('div','sd'),iso=()=>!!date(val('start')),A='As soon as possible';i.type='date';
+ const b=btn('chip','',()=>{D.b.start=val('start')&&!iso()?'':A;touch();sync()}),sync=()=>{const t=val('start')&&!iso()?val('start'):'';i.value=iso()?val('start'):'';b.textContent=!t||t===A?'ASAP':t;b.setAttribute('aria-label',t||A);b.title=t||A;b.setAttribute('aria-pressed',!!t)};
+ i.oninput=()=>{D.b.start=i.value;touch();b.textContent='ASAP';b.setAttribute('aria-pressed',false)};w.append(i,b);d.append(w);sync();return d}
 function basics(L){const G=el('div','g'),add=(...x)=>G.append(...x);
  add(field('title','Job title','Example: Office Coordinator'),field('org','Company or organisation','Who is hiring?'),
   field('loc','Location','City and country'),choose('work','Where people work',['On-site','Hybrid','Remote']),
   choose('type','Job type',['Full-time','Part-time','Permanent','Contract','Temporary','Internship','Volunteer'],'f',true));
  const cur=field('cur','Currency','USD','t'),dl=el('datalist');dl.id='curs';'AED AUD BHD CAD CHF CNY EGP EUR GBP IDR INR JOD JPY KES KWD MYR NGN NZD OMR PHP PKR QAR SAR SGD THB TRY USD ZAR'.split(' ').forEach(c=>{const o=el('option');o.value=c;dl.append(o)});cur.append(dl);cur.querySelector('input').setAttribute('list','curs');
- const lo=field('lo','Pay from','','t'),hi=field('hi','Pay to','','t');[lo,hi].forEach(x=>x.querySelector('input').inputMode='decimal');
+ const lo=field('lo','Pay from','Optional','t'),hi=field('hi','Pay to','Optional','t');[lo,hi].forEach(x=>x.querySelector('input').inputMode='decimal');
  const per=el('div','q'),pl=el('label','','Paid'),ps=el('select');pl.htmlFor=ps.id='b-per';['per hour','per day','per week','per month','per year'].forEach(o=>ps.append(new Option(o,o)));ps.value=D.b.per;ps.onchange=()=>{D.b.per=ps.value;touch()};per.append(pl,ps);
  const cl=field('close','Closing date','','h');cl.querySelector('input').type='date';
- add(cur,lo,hi,per,field('pay','Pay note','plus housing','q'),field('hours','Hours','40 hours a week','h'),field('start','Start date','as soon as possible','h'),cl,
-  field('apply','How to apply','Example: Send your CV to an email address, or apply on a web page','f'));
+ add(cur,lo,hi,per,field('hours','Hours','40 a week','q'),field('pay','Pay note','plus housing','v7'),startField(),cl,
+  field('apply','How to apply','Example: Send your CV to an email address, or apply on a web page','eight'));
  L.append(G)}
 /* STEP 2 */
 const I={up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6',off:'M3 3l18 18M10 5.300A10 10 0 0112 5c6 0 10 7 10 7a17 17 0 01-3 3.700M6 7a17 17 0 00-4 5s4 7 10 7a10 10 0 005-1.400'};
@@ -281,19 +287,19 @@ function checks(){const o=[],a=(k,t,w,go)=>o.push({k,t,w,go}),B=k=>()=>{step=0;d
  else if(!where().code)a('country',"The country isn't clear",'Write the city, then the country, such as "Jeddah, Saudi Arabia". Google needs it to show the job.',B('loc'));
  if(!D.b.work)a('work','On-site, hybrid or remote?','Most people check this first.',B('work'));
  if(!D.b.type.length)a('type','There is no job type','For example, full-time or contract.',B('type'));
- if(!P)a('pay',"There's no pay","Pay is one of the first things people look for. If you can't share it, leave it out.",B('lo'));
+ if(!P)a('pay',"There's no pay","Pay is one of the first things people look for. You can leave the numbers out and write a pay note.",B('lo'));
  else if(num(val('lo'))>num(val('hi')))a('flip','The pay range looks reversed','"Pay from" is higher than "Pay to".',B('lo'));
- else if(!val('lo')&&!val('hi'))a('vague','The pay has no numbers','Even a wide range helps people decide.',B('lo'));
- else if(!val('cur'))a('cur','The pay has no currency','Readers may be in another country.',B('cur'));
+ else if((val('lo')||val('hi'))&&!val('cur'))a('cur','The pay has no currency','Readers may be in another country.',B('cur'));
  const now=new Date(),td=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
  if(!D.b.close)a('close',"There's no closing date","A date helps people plan. If it's open until filled, you can leave it out.",B('close'));
  else if(D.b.close<td)a('past','The closing date has passed','Choose a new date before you post.',B('close'));
+ if(date(val('start'))){if(val('start')<td)a('spast','The start date has passed','Choose a new date, or "ASAP".',B('start'));else if(D.b.close&&val('start')<=D.b.close)a('sclose','The job starts before applications close','Check both dates. You also need time for interviews and notice periods.',B('start'))}
  if(!val('apply'))a('apply',"It doesn't say how to apply",'Add an email address, a link or a short instruction.',B('apply'));
  else if(!isEx&&/example\.com/i.test(val('apply')))a('exmail','The example email is still there','Replace it with your own.',B('apply'));
  if(!nd)a('duties','There are no responsibilities','Tell people what they will do each day.',S('duties'));
  else if(nd>8)a('duties8',`There are ${nd} responsibilities`,'Four to six main ones are easier to read, especially on a phone.',S('duties'));
  if(!nm)a('must','There are no requirements','Say what someone needs to start.',S('must'));
- else if(nm>7)a('must7',`There are ${nm} must-haves`,'Good people may not apply if they miss one. Could some move to "Nice to have"?',S('must'));
+ else if(nm>7)a('must7',`There are ${nm} must-haves`,'Good people may not apply if they miss one. Could some move to "'+KINDS.nice.h[D.tone]+'"?',S('must'));
  if(nd&&nm&&plain().split(/\s+/).length<80)a('thin','The post is quite short','Add what makes this job different. People and search engines have little to read.',S('about'));
  if(!get('offer'))a('offer','There is nothing about benefits','Leave, training, flexible hours: small things count too.',S('offer'));
  const hit=(re,k,t,w)=>{for(const x of live()){const m=x.t.match(re);if(m){a(k+m[0].toLowerCase(),t(m[0]),w,S(x));return}}};
@@ -302,7 +308,7 @@ function checks(){const o=[],a=(k,t,w,go)=>o.push({k,t,w,go}),B=k=>()=>{step=0;d
  hit(VAGUE,'v:',m=>`"${m}" is vague`,'Say what really happens, such as "about 40 customers each shift".');
  live().forEach(x=>{if(!x.list&&x.t.trim().length>700)a('len'+x.k,`"${head(x)}" is long`,'Many people read on a phone. Can you cut it in half?',S(x))});
  const f=o.filter(c=>!D.skip.includes(c.k));f.skipped=o.length-f.length;return f}
-function review(L){const tn=el('div','tone'),ch=el('div','chips');tn.append(el('span','lb','Style of headings'));['Friendly','Formal'].forEach((t,i)=>{const b=btn('chip',t,()=>{D.tone=i;touch();draw();$('left').querySelectorAll('.tone .chip')[i].focus()});b.setAttribute('aria-pressed',D.tone===i);ch.append(b)});tn.append(ch);
+function review(L){const tn=el('div','tone'),ch=el('div','chips');tn.append(el('span','lb','Style of headings'));['Professional','Friendly'].forEach((t,n)=>{const i=1-n,b=btn('chip',t,()=>{D.tone=i;touch();draw();$('left').querySelectorAll('.tone .chip')[n].focus()});b.setAttribute('aria-pressed',D.tone===i);ch.append(b)});tn.append(ch);
  const C=checks(),K=el('div','ck'),U=el('ul');K.append(el('h2','',C.length?C.length+(C.length===1?' thing':' things')+' to look at':C.skipped>4?'No more suggestions':'Looks ready to post'),el('p','',C.length?(isEx?'This invented example has a few gaps on purpose. ':'')+"These are suggestions. You can copy your post at any time.":'Read it once more as if you were applying.'));
  C.forEach(c=>{const li=el('li'),d=el('div'),q=el('div','do');d.append(el('strong','',c.t),el('p','',c.w));const go=btn('chip','Fix it',c.go),no=btn('chip','Leave it',()=>{D.skip.push(c.k);touch();draw();const n=$('left').querySelector('.do .chip');if(n)n.focus()});go.setAttribute('aria-label','Fix it: '+c.t);no.setAttribute('aria-label','Leave it: '+c.t);q.append(go,no);li.append(d,q);U.append(li)});
  K.append(U);if(C.skipped)K.append(btn('lk',`Show the ${C.skipped} you left`,()=>{D.skip=[];touch();draw()}));
@@ -347,9 +353,9 @@ function website(P){const m=lacks(),parts=[],G=el('div','wf');
 const PK='jobpost-poster',SIZES=[['Portrait','Instagram, Facebook, LinkedIn',1080,1350],['Square','Any feed',1080,1080],['Story','Stories and WhatsApp Status',1080,1920],['Wide','LinkedIn, Facebook, email',1200,628]];
 /* EDIT THE PLACES HERE: name, best poster size, caption limit, what to do next */
 const TO=[['LinkedIn',0,3000,'Add the poster to a new LinkedIn post, then paste the caption.'],['Facebook',0,0,'Add the poster to a new Facebook post, then paste the caption.'],['Instagram',0,2200,'Add the poster to a new Instagram post, then paste the caption.'],['WhatsApp',2,0,'Add the poster to your Status or a chat, then paste the caption.']];
-const LOOKS=['Colour','Light','Photo'],PAIRS=[['#10403b','#ff9a5c'],['#1f2a5c','#ffd23f'],['#7a1f3d','#ffc9b0'],['#22252b','#7fe0c3'],['#0b5fa5','#ffe08a'],['#5b2a86','#ffb8e0']];
-let Z={look:0,size:0,a:PAIRS[0][0],b:PAIRS[0][1],kick:'',list:'must',end:'',logo:'',to:0},logo=null,photo=null,cut='',shown=0;
-try{const s=JSON.parse(localStorage.getItem(PK));if(s&&typeof s==='object'){for(const k in Z)if(typeof s[k]===typeof Z[k])Z[k]=s[k];if(!SIZES[Z.size])Z.size=0;if(!LOOKS[Z.look])Z.look=0;if(!TO[Z.to])Z.to=0;for(const k of['a','b'])if(!/^#[0-9a-f]{6}$/i.test(Z[k]))Z[k]=PAIRS[0][k==='a'?0:1]}}catch(e){}
+const DESIGNS=['Spotlight','Curve','Bold','Simple'],LOOKS=['Colour','Light','Photo'],PAIRS=[['#10403b','#ff9a5c'],['#1f2a5c','#ffd23f'],['#7a1f3d','#ffc9b0'],['#22252b','#7fe0c3'],['#0b5fa5','#ffe08a'],['#5b2a86','#ffb8e0']];
+let Z={look:0,size:0,a:PAIRS[0][0],b:PAIRS[0][1],kick:'',d:0,art:'',list:'',v:2,end:'',logo:'',to:0,pay:false},logo=null,photo=null,cut='',shown=0;
+try{const s=JSON.parse(localStorage.getItem(PK));if(s&&typeof s==='object'){for(const k in Z)if(typeof s[k]===typeof Z[k])Z[k]=s[k];if(!s.v)Z.list='';Z.v=2;Z.look=0;if(!DESIGNS[Z.d])Z.d=0;if(!SIZES[Z.size])Z.size=0;if(!LOOKS[Z.look])Z.look=0;if(!TO[Z.to])Z.to=0;for(const k of['a','b'])if(!/^#[0-9a-f]{6}$/i.test(Z[k]))Z[k]=PAIRS[0][k==='a'?0:1]}}catch(e){}
 const pic=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 if(Z.logo)pic(Z.logo).then(i=>{logo=i;if(step===3)draw()}).catch(()=>{Z.logo=''});
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
@@ -357,7 +363,7 @@ const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(
 const on=h=>ratio(h,'#ffffff')>=ratio(h,'#14201e')?'#ffffff':'#14201e';
 const HF='Bricolage, sans-serif',BF='Inter, sans-serif';
 function wrap(c,t,w){const o=[];String(t).split('\n').forEach(p=>{let l='';p.split(/\s+/).filter(Boolean).forEach(x=>{while(c.measureText(x).width>w&&x.length>1){let n=x.length-1;while(n>1&&c.measureText(x.slice(0,n)).width>w)n--;if(l){o.push(l);l=''}o.push(x.slice(0,n));x=x.slice(n)}const q=l?l+' '+x:x;if(l&&c.measureText(q).width>w){o.push(l);l=x}else l=q});if(l)o.push(l)});return o}
-function poster(cv,size){const[,,W,H]=SIZES[size],c=cv.getContext('2d');cv.width=W;cv.height=H;const wide=W>H,ph=Z.look===2,light=Z.look===1,A=Z.a,B=Z.b,M=wide?56:76;
+function simple(cv,size){const[,,W,H]=SIZES[size],c=cv.getContext('2d');cv.width=W;cv.height=H;const wide=W>H,ph=Z.look===2,light=Z.look===1,A=Z.a,B=Z.b,M=wide?56:76;
  const title=val('title')||'Job title',R=rtl(title);c.direction=R?'rtl':'ltr';c.textAlign=R?'right':'left';c.textBaseline='alphabetic';
  const bg=light?'#ffffff':A,fg=light?(ratio(A,'#ffffff')>=4.5?A:'#14201e'):on(A),soft=light?'#2d3836':fg;c.fillStyle=bg;c.fillRect(0,0,W,H);
  /* picture */
@@ -376,7 +382,7 @@ function poster(cv,size){const[,,W,H]=SIZES[size],c=cv.getContext('2d');cv.width
  let y=top;const org=val('org'),lh=wide?64:92;let oy=0;
  if(logo){const s=Math.min(lh/logo.height,w*.5/logo.width),lw=logo.width*s,h=logo.height*s,p=light?0:14;if(!light){c.fillStyle='#fff';c.beginPath();c.roundRect(R?x1-lw-p*2:x0,y,lw+p*2,h+p*2,14);c.fill()}c.drawImage(logo,(R?x1-lw-p*2:x0)+p,y+p,lw,h);oy=h+p*2;y+=oy+(wide?20:36)}
  /* body: the largest size that fits */
- const kick=Z.kick.trim()||"We're hiring",F=[place(),[D.b.type.join(', '),val('hours')].filter(Boolean).join(', '),pay()].filter(Boolean),L=Z.list&&get(Z.list),all=L?lines(L.t):[],room=H-fh-y-(wide?24:44);
+ const kick=Z.kick.trim()||"We're hiring",F=[place(),[D.b.type.join(', '),val('hours')].filter(Boolean).join(', '),Z.pay?pay():''].filter(Boolean),L=Z.list&&get(Z.list),all=L?lines(L.t):[],room=H-fh-y-(wide?24:44);
  const fit=(k,n)=>{const o=[],put=(t,f,sz,lhh,col,gap,b)=>{c.font=`${f} ${sz}px ${t.h?HF:BF}`;const ls=wrap(c,t.t,w-(b?sz*1.15:0));o.push({ls,font:c.font,sz,lh:sz*lhh,col,gap,b,pill:t.pill})},u=wide?.62:1;
   const kz=34*Math.min(k,1.15)*u*(wide?1.15:1);o.push({pill:1,ls:[kick],font:`600 ${kz}px ${BF}`,sz:kz,lh:kz*1.9,gap:0});
   let tz=112*k*u*(wide?1.12:1);c.font=`800 ${tz}px ${HF}`;const word=Math.max(...title.split(/\s+/).map(q=>c.measureText(q).width));if(word>w)tz*=w/word;put({t:title,h:1},800,tz,1.04,fg,26*k*u);
@@ -390,22 +396,87 @@ function poster(cv,size){const[,,W,H]=SIZES[size],c=cv.getContext('2d');cv.width
  const spare=room-best.h;y+=Math.max(0,Math.min(spare/2,story?spare/2:spare*.45));
  best.o.forEach(q=>{y+=q.gap;c.font=q.font;if(q.pill){const pw=Math.min(c.measureText(kick).width+q.sz*1.6,w);c.fillStyle=light?A:B;c.beginPath();c.roundRect(R?X-pw:X,y,pw,q.lh,q.lh/2);c.fill();c.fillStyle=on(light?A:B);c.fillText(kick,R?X-q.sz*.8:X+q.sz*.8,y+q.lh*.66,pw-q.sz*1.6);y+=q.lh;return}
   const ind=q.b?q.sz*1.15*(R?-1:1):0;q.ls.forEach((l,i)=>{const by=y+q.lh*i+q.lh/2+q.sz*.35;if(q.b&&!i){c.fillStyle=light?A:B;c.beginPath();c.arc(X+(R?-1:1)*q.sz*.36,by-q.sz*.33,q.sz*.2,0,7);c.fill()}c.fillStyle=q.col;c.fillText(l,X+ind,by)});y+=q.ls.length*q.lh})}
+/* POSTER PICTURES: drawn here, on a 200 x 200 grid. p = main colour, s = second, l = dark */
+const ARTS={horn:'Megaphone',books:'Books and cap',laptop:'Laptop',cup:'Coffee cup',van:'Delivery van',care:'Heart and cross',head:'Headset',chart:'Chart',hat:'Hard hat'};
+const SLOGANS={horn:"Do work you're proud of.",books:'Help every student grow.',laptop:'Good work starts with good people.',cup:"Make someone's morning.",van:'Every delivery matters.',care:'Give care that people remember.',head:'Be the voice that helps.',chart:'Grow with every customer.',hat:'Build something that lasts.'};
+const MATCH=[['books',/teach|tutor|school|principal|lectur|professor|librar|curricul|educat|academic|kindergarten|nursery|\u0645\u0639\u0644\u0645|\u0645\u062f\u0631\u0633/i],['care',/nurse|doctor|medic|clinic|pharma|dent|care ?giver|carer|therap|health/i],['cup',/barista|caf|coffee|chef|cook|kitchen|waiter|baker|restaurant|food/i],['van',/driver|deliver|courier|logist|transport|warehouse/i],['head',/customer|support|call cent|help ?desk|reception/i],['chart',/sales|market|account|financ|analyst|business dev/i],['hat',/engineer(?!.*software)|construct|maint|technician|electric|plumb|site|facilit|safety/i],['laptop',/office|admin|secretar|assistant|coordinat|develop|software|\bit\b|data|design|hr\b|human res|recruit|manager/i]];
+const artFor=()=>ARTS[Z.art]?Z.art:(MATCH.find(m=>m[1].test(val('title')))||['horn'])[0];
+const slogan=()=>typeof D.slogan==='string'?D.slogan.trim():rtl(val('title'))?'':SLOGANS[artFor()];
+function drawArt(c,k,x,y,z,P){c.save();c.translate(x,y);c.scale(z/200,z/200);c.lineCap=c.lineJoin='round';
+ const f=(d,q)=>{c.fillStyle=P[q];c.fill(new Path2D(d))},r=(a,b,w,h,o,q)=>{c.fillStyle=P[q];c.beginPath();c.roundRect(a,b,w,h,o);c.fill()},o=(a,b,d,q)=>{c.fillStyle=P[q];c.beginPath();c.arc(a,b,d,0,7);c.fill()},n=(d,w,q)=>{c.strokeStyle=P[q];c.lineWidth=w;c.stroke(new Path2D(d))};
+ ({horn(){f('M62 112h26l12 46q2 8-6 8H82q-7 0-9-7Z','l');f('M56 74 142 36v124L56 122Z','p');r(26,72,42,52,14,'s');f('M142 30c17 0 26 32 26 68s-9 68-26 68c-12 0-20-32-20-68s8-68 20-68Z','s');f('M144 46c9 0 14 24 14 52s-5 52-14 52-12-24-12-52 3-52 12-52Z','l');n('M180 74q9 24 0 48',8,'p')},
+ books(){r(30,150,140,30,7,'s');r(44,157,126,16,3,'p');r(42,118,128,30,7,'p');r(42,125,114,16,3,'l');r(26,86,134,30,7,'s');r(40,93,120,16,3,'p');f('M58 50v22q40 22 80 0V50l-40 16Z','l');f('M98 14 172 42 98 70 24 42Z','p');n('M98 42l62 10v26',5,'s');o(160,82,7,'s')},
+ laptop(){r(36,38,128,94,11,'l');r(45,47,110,76,5,'p');r(55,58,42,54,4,'s');r(106,60,39,8,4,'l');r(106,76,39,8,4,'s');r(106,92,26,8,4,'l');o(76,77,10,'p');f('M60 106q0-16 16-16t16 16Z','p');f('M16 134h168l-9 17q-2 4-7 4H32q-5 0-7-4Z','s');r(82,134,36,7,3,'l')},
+ cup(){n('M140 96h8q22 0 22 20t-22 20h-14',12,'p');f('M36 80h110v46q0 36-36 36H72q-36 0-36-36Z','p');r(30,72,122,16,8,'s');r(22,166,138,13,6,'s');f('M91 146c-22-15-26-25-21-33 6-9 18-7 21 3 3-10 15-12 21-3 5 8 1 18-21 33Z','s');n('M66 56q-12-13 0-26M92 52q-12-15 0-30M118 56q-12-13 0-26',7,'p')},
+ van(){r(14,56,108,86,10,'p');f('M118 76h34q7 0 11 6l20 30q3 4 3 9v21h-68Z','s');f('M130 88h20q4 0 6 3l13 21h-39Z','l');r(14,118,108,10,0,'s');r(34,74,46,32,5,'s');n('M57 74v32',5,'l');r(8,138,182,10,5,'l');[52,146].forEach(x=>{o(x,146,20,'l');o(x,146,9,'p')});n('M0 78h-14M2 98h-24',6,'s')},
+ care(){f('M100 176C32 128 14 98 24 64c11-34 58-38 76 0 18-38 65-34 76 0 10 34-8 64-76 112Z','p');r(86,66,28,74,7,'s');r(63,89,74,28,7,'s');n('M168 26v24M156 38h24',8,'s')},
+ head(){n('M42 112V98a58 58 0 01116 0v14',14,'p');r(26,100,36,56,15,'s');r(138,100,36,56,15,'s');n('M156 154q0 26-38 26',8,'p');r(92,171,32,18,9,'s');f('M72 84h56q9 0 9 9v24q0 9-9 9H102l-14 14v-14H72q-9 0-9-9V93q0-9 9-9Z','p');[82,100,118].forEach(x=>o(x,105,5,'l'))},
+ chart(){r(26,122,32,50,6,'p');r(68,96,32,76,6,'s');r(110,72,32,100,6,'p');r(152,46,32,126,6,'s');r(16,176,176,9,4,'l');n('M30 92 72 64l30 12 50-48',9,'l');f('M136 16h32v32Z','l')},
+ hat(){f('M34 132a66 66 0 01132 0Z','s');r(84,54,32,80,13,'p');n('M58 116q2-24 14-36M142 116q-2-24-14-36',7,'l');r(18,128,164,22,11,'p');r(40,150,120,9,4,'l')}})[k]();c.restore()}
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+const cutout=i=>{if(i._c===undefined){const q=document.createElement('canvas');q.width=q.height=30;const x=q.getContext('2d');x.drawImage(i,0,0,30,30);const d=x.getImageData(0,0,30,30).data;i._c=[0,29].every(k=>d[k*4+3]<30)}return i._c};
+/* how to apply: the words before the address, the address itself, and the rest */
+function contact(){const t=(Z.end.trim()||val('apply')).replace(/\s+/g,' ').trim(),m=t.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||t.match(/(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/[^\s,;]*)?/i);if(!m)return{lead:t,to:'',rest:''};
+ const to=m[0].replace(/^https?:\/\//,'').replace(/[.\/]$/,'');return{lead:t.slice(0,m.index).replace(/[\s:,-]+$/,''),to,rest:t.slice(m.index+m[0].length).replace(/^[\s.,;]+/,'')}}
+/* the three richer designs share one text layout */
+function poster(cv,size){if(Z.d===3)return simple(cv,size);
+ const[,,W,H]=SIZES[size],c=cv.getContext('2d');cv.width=W;cv.height=H;const wide=size===3,story=size===2,sq=size===1,A=Z.a,B=Z.b,title=val('title')||'Job title',R=rtl(title),M=wide?52:76,u=wide?.62:story?1.08:sq?.9:1;
+ c.textBaseline='alphabetic';c.direction=R?'rtl':'ltr';
+ const dark=mix(A,'#000000',.38),lite=mix(A,'#ffffff',.13),ink=ratio(A,'#ffffff')>=4.5?A:'#14201e',fA=on(A),hi=ratio(B,A)>=3?B:fA,mir=f=>{c.save();if(R){c.translate(W,0);c.scale(-1,1)}f();c.restore()},X=(x,w)=>R?W-x-w:x;
+ const circ=(x,y,r,q)=>{c.fillStyle=q;c.beginPath();c.arc(x,y,r,0,7);c.fill()},ring=(x,y,r,w,q)=>{c.strokeStyle=q;c.lineWidth=w;c.beginPath();c.arc(x,y,r,0,7);c.stroke()},dots=(x,y,nx,ny,g,q)=>{for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)circ(x+i*g,y+j*g,g*.13,q)};
+ const cover=(i,x,y,w,h)=>{const s=Math.max(w/i.width,h/i.height),a=w/s,b=h/s;c.drawImage(i,(i.width-a)/2,Math.max(0,(i.height-b)*.3),a,b,x,y,w,h)};
+ /* picture inside a circle: photo, cut-out photo or drawing */
+ const round=(cx,cy,r,back,P)=>{if(R)cx=W-cx;if(photo&&cutout(photo)){circ(cx,cy,r,back);const s=Math.min(r*2.15/photo.width,r*2.35/photo.height),w=photo.width*s,h=photo.height*s;c.save();c.beginPath();c.rect(cx-r*1.2,cy-r*1.6,r*2.4,r*1.6);c.arc(cx,cy,r,0,Math.PI);c.clip();c.drawImage(photo,cx-w/2,cy+r-h,w,h);c.restore()}
+  else if(photo){c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();cover(photo,cx-r,cy-r,r*2,r*2);c.restore()}else{circ(cx,cy,r,back);drawArt(c,artFor(),cx-r*.68,cy-r*.7,r*1.36,P)}};
+ const setF=(w,s,h)=>c.font=`${w} ${s}px ${h?HF:BF}`;
+ const L=Z.list&&get(Z.list),all=L?lines(L.t):[],K=contact(),kick=Z.kick.trim()||"We're hiring",sl=slogan(),tags=[...D.b.type,D.b.work].filter(Boolean),dl=date(D.b.close),org=val('org'),loc=val('loc');
+ const text=(t,x,w,wt,s,lh,q,h)=>{setF(wt,s,h);if(h){const m=Math.max(...t.split(/\s+/).map(v=>c.measureText(v).width));if(m>w)setF(wt,s*=w/m*.99,h)}const ls=wrap(c,t,w),f=c.font;return{h:ls.length*s*lh,n:ls.length,go(y){c.font=f;c.fillStyle=q;c.textAlign=R?'right':'left';ls.forEach((l,i)=>c.fillText(l,R?X(x,w)+w:x,y+s*lh*(i+.5)+s*.35))}}};
+ const pill=(t,x,w,s,bg,fg,wt=600)=>{setF(wt,s,wt>600);let tw=c.measureText(t).width;if(tw>w-s*1.5){s*=(w-s*1.5)/tw;setF(wt,s,wt>600);tw=c.measureText(t).width}const f=c.font,h=s*1.85,pw=tw+s*1.5;return{h,w:pw,go(y,dx=0){c.fillStyle=bg;c.beginPath();c.roundRect(X(x+dx,pw),y,pw,h,h/2);c.fill();c.font=f;c.fillStyle=fg;c.textAlign='center';c.fillText(t,X(x+dx,pw)+pw/2,y+h/2+s*.35)}}};
+ const chips=(x,w,s,line,fg)=>{const rows=[[]];let a=0;setF(600,s);tags.forEach(t=>{const cw=c.measureText(t).width+s*1.5;if(a&&a+cw>w){rows.push([]);a=0}rows[rows.length-1].push([t,a,cw]);a+=cw+s*.45});const f=c.font,h=s*1.75,g=s*.45;return{h:rows.length*(h+g)-g,go(y){rows.forEach((r,j)=>r.forEach(([t,dx,cw])=>{const yy=y+j*(h+g);c.strokeStyle=line;c.lineWidth=Math.max(2,s*.09);c.beginPath();c.roundRect(X(x+dx,cw),yy,cw,h,h/2);c.stroke();c.font=f;c.fillStyle=fg;c.textAlign='center';c.fillText(t,X(x+dx,cw)+cw/2,yy+h/2+s*.35)}))}}};
+ const gap=n=>({h:n,go(){}}),logoB=(x,w,chip)=>{const lh=(wide?58:88)*(story?1.15:1),s=Math.min(lh/logo.height,w*.55/logo.width),lw=logo.width*s,h=logo.height*s,p=chip?14:0;return{h:h+p*2,go(y){if(p){c.fillStyle='#fff';c.beginPath();c.roundRect(X(x,lw+p*2),y,lw+p*2,h+p*2,14);c.fill()}c.drawImage(logo,X(x,lw+p*2)+p,y+p,lw,h)}}};
+ const top=(x,w,k,o)=>{const b=[];if(logo&&!o.nologo)b.push(logoB(x,w,1),gap(26*u));if(!o.nokick)b.push(pill(kick,x,w,30*u*Math.min(k,1.1),B,on(B)),gap(22*u*k));let s=(o.t||112)*k*u;setF(800,s,1);const ww=Math.max(...title.split(/\s+/).map(q=>c.measureText(q).width));if(ww>w)s*=w/ww;const t=text(title,x,w,800,s,1.03,fA,1);b.push(t);if(org)b.push(gap(18*u*k),text(org,x,w,600,37*k*u,1.25,hi));if(loc)b.push(gap(4*u),text(loc,x,w,500,32*k*u,1.3,fA));b.tn=t.n;return b};
+ const mid=(x,w,k,n,card)=>{const p=card?34*u*Math.min(k,1):0,iw=w-p*2,ix=x+p,q=card?'#24312f':fA,b=[],add=i=>{if(b.length)b.push(gap(20*u*k));b.push(i)};if(sl)add(text(sl,ix,iw,700,47*k*u,1.12,card?ink:hi,1));if(tags.length)add(chips(ix,iw,25*Math.max(k,.8)*u,card?ink:fA,card?ink:fA));
+  if(n){add(text(head(L),ix,iw,700,33*k*u,1.2,card?ink:fA,1));all.slice(0,n).forEach(t=>{const s=29*k*u,l=text(t,ix+s*1.1,iw-s*1.1,500,s,1.34,q);b.push(gap(6*u*k),{h:l.h,go(y){circ(R?W-ix-s*.35:ix+s*.35,y+s*.67,s*.19,card&&ratio(B,'#ffffff')<1.6?ink:card?B:hi);l.go(y)}})})}
+  if(Z.pay&&pay())add(text(pay(),ix,iw,600,29*k*u,1.3,q));if(!b.length)return[];if(!card)return b;const h=b.reduce((a,i)=>a+i.h,0)+p*2;return[{h,go(y){c.fillStyle='#fff';c.beginPath();c.roundRect(X(x,w),y,w,h,26*u);c.fill();y+=p;b.forEach(i=>{i.go(y);y+=i.h})}}]};
+ const bot=(x,w,k,q,pb)=>{const b=[],add=(i,g)=>{if(b.length)b.push(gap(g*u*k));b.push(i)};if(K.lead)add(text(K.lead,x,w,600,32*k*u,1.25,q));if(K.to)add(pill(K.to,x,w,43*k*u,pb,on(pb),700),12);if(K.rest)add(text(K.rest,x,w,400,24*Math.max(k,.85)*u,1.35,q),10);if(dl)add(text('Apply by '+dl,x,w,600,29*k*u,1.25,q),12);return b};
+ const sum=b=>b.reduce((a,i)=>a+i.h,0);let N=Math.min(all.length,wide?2:story?5:4),used=N,tight=false;
+ /* the largest text that fits a box. groups: first at the top, last at the bottom */
+ const place2=(x,w,y0,y1,make,spread)=>{let g,found=0;const room=y1-y0,mg=30*u;for(let n=N;n>=0&&!found;n--)for(let k=1.2;k>=(n?.74:.42);k-=.03){g=make(k,n).filter(b=>b.length);if(!g.length)return;if(g.reduce((a,b)=>a+sum(b),0)+mg*(g.length-1)<=room&&(!g.tn||g.tn<=4)&&!(g[0].tn>(wide?3:4)&&k>.6)){found=1;used=Math.min(used,n);break}}if(!found)tight=true;
+  const free=Math.max(0,room-g.reduce((a,b)=>a+sum(b),0)),e=g.length>1?free/(g.length-1):0;let y=y0+(g.length===1&&spread==='mid'?free/2:0);g.forEach((b,i)=>{b.forEach(q=>{q.go(y);y+=q.h});y+=spread?e:Math.min(e,mg*1.3)})};
+ c.fillStyle=A;c.fillRect(0,0,W,H);const PA={p:'#ffffff',s:B,l:dark},PB={p:'#ffffff',s:A,l:dark};
+ if(Z.d===0){ /* SPOTLIGHT */
+  if(wide){mir(()=>{circ(W*.86,H*.45,H*.62,lite);});round(W*.81,H*.47,H*.34,mix(A,'#ffffff',.24),PA);place2(M,W*.54,42,H-40,(k,n)=>[top(M,W*.54,k,{}),mid(M,W*.54,k,n),bot(M,W*.54,k,fA,B)],1)}
+  else{const r=story?270:sq?158:194,cy=story?430:sq?235:300,cx=story?W*.68:W-M-r+18;mir(()=>{circ(W*.86,story?330:sq?130:170,story?620:sq?430:500,lite);ring(-40,H*.72,190,34,lite);});round(cx,cy,r,mix(A,'#ffffff',.26),PA);
+   if(story)place2(M,W-M*2,cy+r+40,H-230,(k,n)=>[top(M,W-M*2,k,{t:122,nologo:1}),mid(M,W-M*2,k,n,1),bot(M,W-M*2,k,fA,B)],1);else place2(M,W-M*2,M*.9,H-M*.9,(k,n)=>[top(M,W-M*2-r*2-10,k,{t:104}),mid(M,W-M*2,k,n,1),bot(M,W-M*2,k,fA,B)],1);
+   if(story&&logo)logoB(M,W*.6,1).go(190)}}
+ else if(Z.d===1){ /* CURVE */
+  const pale=mix(A,'#ffffff',.93);c.fillStyle=pale;c.fillRect(0,0,W,H);
+  if(wide){mir(()=>{const s=(d,q)=>{c.fillStyle=q;c.beginPath();c.moveTo(0,0);c.lineTo(W*.62+d,0);c.quadraticCurveTo(W*.76+d,H*.5,W*.58+d,H);c.lineTo(0,H);c.fill()};s(26,B);s(0,A);dots(W-120,30,4,4,24,mix(A,'#ffffff',.7))});ring(R?W*.23:W*.77,H*.5,H*.37,16,'#ffffff');ring(R?W*.23:W*.77,H*.5,H*.39,10,B);round(W*.77,H*.5,H*.36,mix(B,'#ffffff',.25),PB);place2(M,W*.54,42,H-40,(k,n)=>[top(M,W*.54,k,{}),mid(M,W*.54,k,n),bot(M,W*.54,k,fA,B)],1)}
+  else{const r=story?262:sq?192:250,cy=H*(story?.625:sq?.605:.63),l=H*(sq?.80:.76),q=H*(story?.45:.4);mir(()=>{const s=(d,f)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,q+d);c.bezierCurveTo(W*.72,q+d,W*.62,l+d,0,l+d);c.fill()};s(28,B);s(0,A);circ(W*1.02,-30,210,lite)});const cx=W-M*.7-r;circ(R?W-cx:cx,cy,r+30,B);circ(R?W-cx:cx,cy,r+16,'#ffffff');round(cx,cy,r,mix(B,'#ffffff',.45),PB);
+   const y0=story?190:M*.85;place2(M,W-M*2,y0,q-6,(k,n)=>[top(M,W-M*2,k,{t:110})],0);place2(M,cx-r-30-M-18,q+22,l-(sq?70:110),(k,n)=>[mid(M,cx-r-30-M-18,k,n)],'mid');place2(M,W-M*2,Math.max(l+46,cy+r+48),H-(story?230:M*.7),(k,n)=>[bot(M,W-M*2,k,ink,ink)],'mid')}}
+ else{ /* BOLD */
+  const fB=on(B),hk=ratio(A,B)>=3?A:fB,big=(x,y,w,h)=>{const t=kick.toUpperCase();let s=260;for(;s>30;s-=4){setF(800,s,1);if(t.split(/\s+/).every(q=>c.measureText(q).width<=w)&&wrap(c,t,w).length*s*.94<=h)break}const ls=wrap(c,t,w);c.fillStyle=hk;c.textAlign=R?'right':'left';ls.forEach((l,i)=>c.fillText(l,R?X(x,w)+w:x,y+s*.94*(i+.82)))};
+  const show=(cx,cy,z)=>{if(R)cx=W-cx;if(!photo){circ(cx,cy,z*.5,mix(B,'#ffffff',.42));drawArt(c,artFor(),cx-z*.41,cy-z*.41,z*.82,PB)}else if(cutout(photo)){circ(cx,cy,z*.5,mix(B,'#ffffff',.42));const s=Math.min(z*1.15/photo.width,z*1.2/photo.height),w=photo.width*s,h=photo.height*s;c.drawImage(photo,cx-w/2,cy+z*.52-h,w,h)}else{c.save();c.translate(cx,cy);c.rotate(R?-.06:.06);c.fillStyle='#fff';c.fillRect(-z*.5,-z*.5,z,z);cover(photo,-z*.46,-z*.46,z*.92,z*.92);c.restore()}};
+  if(wide){mir(()=>{c.fillStyle=B;c.beginPath();c.moveTo(0,0);c.lineTo(W*.47,0);c.lineTo(W*.4,H);c.lineTo(0,H);c.fill();circ(W,H,190,lite)});big(M,40,W*.36,H*.42);show(W*.21,H*.72,H*.46);place2(W*.51,W*.49-M,42,H-40,(k,n)=>[top(W*.51,W*.49-M,k,{nokick:1}),mid(W*.51,W*.49-M,k,n),bot(W*.51,W*.49-M,k,fA,B)],1)}
+  else{const e=H*(story?.45:.46),y0=story?190:M*.8,z=story?430:sq?330:400;let y=y0;mir(()=>{c.fillStyle=B;c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,e-90);c.lineTo(0,e);c.fill();c.fillStyle=mix(B,'#ffffff',.25);c.beginPath();c.moveTo(W*.5,0);c.lineTo(W,0);c.lineTo(W,e-90);c.lineTo(W*.5-60,e-45);c.fill();circ(W+20,H+10,230,lite)});if(logo){const b=logoB(M,W*.6,1);b.go(y);y+=b.h+24}
+   show(W-M*.55-z/2,e-90-z*.43,z);big(M,y,W-M*1.6-z-16,e-60-y);place2(M,W-M*2,e+34,H-(story?230:M*.85),(k,n)=>[top(M,W-M*2,k,{nokick:1,nologo:1,t:104}),mid(M,W-M*2,k,n),bot(M,W-M*2,k,fA,B)],1)}}
+ shown=Z.list?used:0;cut=Z.list&&used<all.length?(used>0?`Showing the first ${used} of ${all.length} points.`:'The list is left out because there is no room for it in this size.'):'';if(tight)cut='There is too much text for this size. Shorten the title or how to apply.'}
 const fonts=()=>Promise.all([`800 80px Bricolage`,`700 40px Bricolage`,`400 30px Inter`,`500 30px Inter`,`600 30px Inter`].map(f=>document.fonts.load(f))).catch(()=>{});
 /* CAPTIONS: they add what the poster leaves out */
 const hasURL=s=>/(https?:\/\/|www\.)\S+|\b[\w-]+(\.[\w-]+)+\/\S+/i.test(s),hasMail=s=>/\S+@\S+\.\S+/.test(s);
-function caption(to){if(to===3)return short(true);
+function caption(to){if(to===3)return short(true,!Z.pay);
  const F=D.tone,T=val('title'),w=where(),city=w.city||val('loc'),o=[],a=get('about'),say1=a?lines(a.t).join(' '):'',first=(say1.match(/^.*?[.!?\u061f](?=\s|$)/)||[say1])[0];
- o.push((F?'Vacancy: ':"We're hiring: ")+T+(D.b.work==='Remote'?' (remote)':city?(rtl(T)?'\u060c ':', ')+city:''));
+ o.push("We're hiring: "+T+(D.b.work==='Remote'?' (remote)':city?(rtl(T)?'\u060c ':', ')+city:''));
  if(say1)o.push('',to===2?first:say1);
  const all=['offer','duties','must'],ks=to===0?['duties','must','offer']:all.filter(k=>k!==Z.list).slice(0,to===1?2:1),m=[5,4,3][to];
  ks.forEach(k=>{const x=get(k);if(x)o.push('',head(x)+':',...lines(x.t).slice(0,m).map(l=>'\u2022 '+l))});
- const f=[['Employer',val('org')],...facts().filter(x=>x[0]!=='Apply by'&&(to!==2||['Location','Job type','Pay'].includes(x[0])))].filter(x=>x[1]);if(f.length)o.push('',...f.map(x=>x.join(': ')));
+ const f=[['Employer',val('org')],...facts().filter(x=>x[0]!=='Apply by'&&(Z.pay||x[0]!=='Pay')&&(to!==2||['Location','Job type','Pay'].includes(x[0])))].filter(x=>x[1]);if(f.length)o.push('',...f.map(x=>x.join(': ')));
  let ap=val('apply');if(to===2&&hasURL(ap)&&!hasMail(ap))ap='Use the link in our bio to apply.';const c=date(D.b.close);
  if(ap||c)o.push('',applyH());if(ap)o.push(ap);if(c)o.push('Apply by '+c+'.');
  const h=[...new Set(['#Hiring',T&&tag(T),w.city&&tag(w.city),...(to===2?['#JobVacancy','#Careers']:[])])].filter(x=>x&&x.length>1);if(to!==1)o.push('',h.join(' '));
  return o.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 const mine=()=>(D.caps||{})[Z.to],capText=()=>mine()?mine().t:caption(Z.to);
-function altText(){const e=s=>s&&(/[.!?]$/.test(s)?s:s+'.'),L=Z.list&&get(Z.list),p=[`Job poster: ${Z.kick.trim()||"We're hiring"}`.replace(/[.!]?$/,'.'),e((val('title')||'Job title')+(val('org')?', '+val('org'):'')),e(place()),e(D.b.type.join(', ')),e(pay())];
+function altText(){const e=s=>s&&(/[.!?]$/.test(s)?s:s+'.'),L=Z.list&&get(Z.list),p=[`Job poster: ${Z.kick.trim()||"We're hiring"}`.replace(/[.!]?$/,'.'),e((val('title')||'Job title')+(val('org')?', '+val('org'):'')),e(place()),e(Z.d<3?slogan():''),e(D.b.type.join(', ')),e(Z.pay?pay():'')];
  const t=L&&shown?`${head(L)}: ${lines(L.t).slice(0,shown).join('; ')}.`:'',z=[e(Z.end.trim()||val('apply')),D.b.close?`Apply by ${date(D.b.close)}.`:''];return[...p,t,...z].filter(Boolean).join(' ')}
 function posterView(P){const cv=el('canvas'),A=el('div','pc'),B=el('div','cc'),name=TO[Z.to][0];cv.setAttribute('role','img');A.append(cv);P.append(A,B);
  const top=el('div','wh'),lb=el('label','',`Caption for ${name}`),t=el('textarea'),info=el('p','ws'),note=el('p','ws old'),ds=el('details'),al=el('p','wt'),again=btn('lk','Start again from my details',()=>{const old=clone(D);delete D.caps[Z.to];store(KEY,D);paper();say('The caption was written again from your details.',old)});
@@ -418,17 +489,20 @@ function posterView(P){const cv=el('canvas'),A=el('div','pc'),B=el('div','cc'),n
  const go=()=>{poster(cv,Z.size);const[n,,w,h]=SIZES[Z.size];$('cap').textContent=`${n}, ${w} x ${h} pixels. ${cut}`;al.textContent=altText();cv.setAttribute('aria-label','Poster preview. '+al.textContent)};go();fonts().then(()=>{if(cv.isConnected)go()})}
 const keepZ=()=>{const ok=store(PK,Z);paper();return ok};
 function file(l,id,fn){const d=el('div','up'),i=el('input'),b=el('label','chip',l);i.type='file';i.accept='image/png,image/jpeg,image/webp,image/svg+xml';i.id=id;i.className='vh';b.htmlFor=id;i.onchange=async()=>{const f=i.files[0];if(!f)return;const u=URL.createObjectURL(f);try{fn(await pic(u))}catch(e){say("That picture couldn't be opened. Try a PNG or JPG file.")}i.value='';setTimeout(()=>URL.revokeObjectURL(u),3000)};d.append(i,b);return d}
-function posterForm(L){const G=el('div','g'),pick=(l,opts,cur,fn,cls)=>{const d=el('div',cls||'f'),r=el('div','chips');d.setAttribute('role','group');d.setAttribute('aria-label',l);d.append(el('span','lb',l));opts.forEach(([t,v],i)=>{const b=btn('chip',t,()=>{fn(v);keepZ();draw();const e=$('left').querySelector(`[aria-label="${l}"]`);if(e)e.querySelectorAll('.chip')[i].focus({preventScroll:true})});b.setAttribute('aria-pressed',cur===v);r.append(b)});d.append(r);G.append(d)};
+function posterForm(L){const G=el('div','g'),pick=(l,opts,cur,fn)=>{const d=el('div','f'),r=el('div','chips');d.setAttribute('role','group');d.setAttribute('aria-label',l);d.append(el('span','lb',l));opts.forEach(([t,v],i)=>{const b=btn('chip',t,()=>{fn(v);keepZ();draw();const e=$('left').querySelector(`[aria-label="${l}"]`);if(e)e.querySelectorAll('.chip')[i].focus({preventScroll:true})});b.setAttribute('aria-pressed',cur===v);r.append(b)});d.append(r);G.append(d)};
+ const sel=(id,l,opts,cur,fn)=>{const d=el('div',''),b=el('label','',l),s=el('select');b.htmlFor=s.id=id;opts.forEach(([t,v])=>s.append(new Option(t,v)));s.value=cur;s.onchange=()=>{fn(s.value);keepZ();draw();$(id).focus()};d.append(b,s);G.append(d);return d};
  pick('Where are you posting?',TO.map((s,i)=>[s[0],i]),Z.to,v=>{Z.to=v;Z.size=TO[v][1]});
- pick('Poster size',SIZES.map((s,i)=>[s[0],i]),Z.size,v=>Z.size=v);
- pick('Design',LOOKS.map((s,i)=>[s,i]),Z.look,v=>Z.look=v);
- const dz=G.lastChild.querySelector('.chips');if(Z.look===2)dz.append(file(photo?'Change photo':'Add a photo','p-photo',i=>{photo=i;draw()}));
+ pick('Design',DESIGNS.map((s,i)=>[s,i]),Z.d,v=>Z.d=v);
+ sel('p-size','Poster size',SIZES.map((s,i)=>[s[0],i]),Z.size,v=>Z.size=+v);
+ sel('p-list','List on the poster',[['No list',''],['Qualifications','must'],['Responsibilities','duties'],['Benefits','offer']],Z.list,v=>Z.list=v);
+ if(Z.d<3)sel('p-art','Picture',[['Match the job title',''],...Object.entries(ARTS).map(([k,v])=>[v,k])],Z.art,v=>{Z.art=v;photo=null});
+ const up=el('div',Z.d<3?'chips ups':'chips ups f');if(Z.d<3)up.append(photo?btn('chip','Remove photo',()=>{photo=null;draw()}):file('Use my photo','p-photo',i=>{photo=i;draw();say('Use a picture you own or have permission to use, and ask the people in it.')}));up.append(logo?btn('chip','Remove logo',()=>{logo=null;Z.logo='';keepZ();draw()}):file('Add logo','p-logo',i=>{const s=Math.min(1,600/Math.max(i.width||600,i.height||600)),c=el('canvas');c.width=Math.max(1,(i.width||600)*s);c.height=Math.max(1,(i.height||600)*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);Z.logo=c.toDataURL('image/png');pic(Z.logo).then(j=>{logo=j;keepZ();draw()})}));G.append(up);
  const cs=el('div','f'),r=el('div','chips sw');cs.append(el('span','lb','Colours'));PAIRS.forEach(([a,b],i)=>{const x=btn('swb','',()=>{Z.a=a;Z.b=b;keepZ();draw()});x.setAttribute('aria-label','Colour pair '+(i+1));x.setAttribute('aria-pressed',Z.a===a&&Z.b===b);x.style.background=`linear-gradient(120deg,${a} 60%,${b} 60%)`;r.append(x)});
  [['a','Main'],['b','2nd']].forEach(([k,l])=>{const b=el('label','cl',l),i=el('input');i.type='color';i.value=Z[k];i.oninput=()=>{Z[k]=i.value;keepZ()};b.append(i);r.append(b)});cs.append(r);G.append(cs);
- dz.append(file(logo?'Change logo':'Add your logo','p-logo',i=>{const s=Math.min(1,600/Math.max(i.width||600,i.height||600)),c=el('canvas');c.width=Math.max(1,(i.width||600)*s);c.height=Math.max(1,(i.height||600)*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);Z.logo=c.toDataURL('image/png');pic(Z.logo).then(j=>{logo=j;keepZ();draw()})}));if(logo)dz.append(btn('lk','Remove logo',()=>{logo=null;Z.logo='';keepZ();draw()}));if(Z.look===2)G.append(el('p','f ws','Use a picture you own or have permission to use, and ask the people in it.'));
- const t=(k,l,ph,cls)=>{const d=el('div',cls),b=el('label','',l),i=el('input');b.htmlFor=i.id='p-'+k;i.value=Z[k];i.placeholder=ph;i.maxLength=140;i.dir='auto';i.oninput=()=>{Z[k]=i.value;keepZ()};d.append(b,i);G.append(d)};
- t('kick','Top line',"We're hiring",'h');t('end','How to apply on the poster',val('apply')||'Example: Apply at www.example.com','eight');
- pick('List on the poster',[['Requirements','must'],['Duties','duties'],['Benefits','offer'],['No list','']],Z.list,v=>Z.list=v);
+ const t=(k,l,ph,cls)=>{const d=el('div',cls),b=el('label','',l),i=el('input');b.htmlFor=i.id='p-'+k;i.value=Z[k];i.placeholder=ph;i.maxLength=140;i.dir='auto';i.oninput=()=>{Z[k]=i.value;keepZ()};d.append(b,i);G.append(d);return i};
+ t('kick','Top line',"We're hiring",'h');
+ if(Z.d<3){const d=el('div','eight'),b=el('label','','Slogan'),i=el('input');b.htmlFor=i.id='p-slog';i.value=slogan();i.placeholder='Leave empty for no slogan';i.maxLength=70;i.dir='auto';i.oninput=()=>{D.slogan=i.value;touch()};d.append(b,i);G.append(d);t('end','How to apply on the poster',val('apply')||'Example: Apply at www.example.com','eight')}else t('end','How to apply on the poster',val('apply')||'Example: Apply at www.example.com','eight');
+ const pl=el('label','h ckb'),pi=el('input');pi.type='checkbox';pi.id='p-pay';pi.checked=Z.pay;pi.onchange=()=>{Z.pay=pi.checked;keepZ()};pl.title='Show the pay on the poster and in the caption';pl.append(pi,'Show pay');G.append(pl);
  L.append(G)}
 async function save(size){await fonts();const cv=el('canvas');poster(cv,size);const b=await new Promise(r=>cv.toBlob(r,'image/png'));if(!b)throw 0;const a=el('a');a.href=URL.createObjectURL(b);a.download=(slug()||'job-poster')+'-'+SIZES[size][0].toLowerCase()+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
 const saveBoth=async()=>{const ok=await copy($('capt').value,'','Caption copied.');try{await save(Z.size);say(ok?'Poster saved to your downloads and caption copied. '+TO[Z.to][3]:'Poster saved to your downloads. Your browser blocked copying, so select the caption and copy it yourself.')}catch(e){say("The poster couldn't be saved. Try another browser.")}};
@@ -450,12 +524,12 @@ $('from').onchange=()=>{const v=$('from').value;if(!v)return;$('from').value='';
  let m;isEx=false;
  if(v==='ex'){D=make(EX.b,EX.s);isEx=true;m='This is the invented example.'}
  else if(v==='blank'){D=make();m='Blank post ready.'}
- else if(v[0]==='t'){const t=TPL[+v.slice(1)];D=renum(clone(t.d));m=`"${t.n}" is ready. Add a new closing date.`}
+ else if(v[0]==='t'){const t=TPL[+v.slice(1)];D=renum(clone(t.d));m=`"${t.n}" is ready. Add the new dates.`}
  else{const n=Object.keys(STARTERS)[+v.slice(1)],b=old.ex?{}:clone(D.b),tn=D.tone;b.title=n;D=make(b,STARTERS[n]);D.tone=tn;m=`${n} starter ready. Change anything that doesn't fit your job.`}
  if(isEx||v==='blank'){try{localStorage.removeItem(KEY)}catch(e){}}else store(KEY,D);
  step=0;open=null;draw();say(m,old)};
 $('keep').onclick=()=>{const M=$('msg');clearTimeout(tm);M.textContent='';const l=el('label','','Template name'),i=el('input');l.htmlFor=i.id='tn';i.maxLength=50;i.value=val('title');
- const go=()=>{const n=i.value.trim();if(!n){i.focus();return}const d=clone(D);d.b.close='';d.b.posted='';d.caps={};d.skip=[];const at=TPL.findIndex(t=>t.n.toLowerCase()===n.toLowerCase());if(at<0)TPL.push({n,d});else TPL[at]={n,d};const ok=store(TK,TPL);menu();say(ok?`Template "${n}" ${at<0?'saved':'updated'}. Find it under "Start from" in this browser.`:"This browser doesn't allow saving, so the template will be gone when you close the page.")};
+ const go=()=>{const n=i.value.trim();if(!n){i.focus();return}const d=clone(D);d.b.close='';if(date(d.b.start))d.b.start='';d.b.posted='';d.caps={};d.skip=[];const at=TPL.findIndex(t=>t.n.toLowerCase()===n.toLowerCase());if(at<0)TPL.push({n,d});else TPL[at]={n,d};const ok=store(TK,TPL);menu();say(ok?`Template "${n}" ${at<0?'saved':'updated'}. Find it under "Start from" in this browser.`:"This browser doesn't allow saving, so the template will be gone when you close the page.")};
  i.onkeydown=e=>{if(e.key==='Enter')go();if(e.key==='Escape')M.hidden=true};M.append(l,i,btn('chip','Save',go),btn('','Cancel',()=>{M.hidden=true;$('keep').focus()}));M.hidden=false;i.focus();i.select()};
 /* DRAW */
 function draw(){const L=$('left'),same=L.dataset.s===String(step),y=L.scrollTop;L.textContent='';L.dataset.s=step;$('two').className='two s'+step;
