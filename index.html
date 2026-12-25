@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JobPost Studio: one vacancy, every version you need</title>
-<meta name="description" content="Fill in a vacancy once. Get the text for your website, job boards, LinkedIn and WhatsApp, and a poster to match. Free, no login.">
+<meta name="description" content="Fill in a vacancy once. Get the text for your website, job boards, LinkedIn and WhatsApp, and a poster with its caption. Free, no login.">
 <link rel="canonical" href="https://mirasanjuan.github.io/jobpost-studio/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mirasanjuan.github.io/jobpost-studio/">
 <meta property="og:title" content="JobPost Studio: one vacancy, every version you need">
-<meta property="og:description" content="Fill in a vacancy once. Get the text for your website, job boards, LinkedIn and WhatsApp, and a poster to match. Free, no login.">
+<meta property="og:description" content="Fill in a vacancy once. Get the text for your website, job boards, LinkedIn and WhatsApp, and a poster with its caption. Free, no login.">
 <meta property="og:image" content="https://mirasanjuan.github.io/jobpost-studio/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,7 +40,7 @@ input{width:100%;margin-top:5px;font:400 1rem Inter,sans-serif;color:var(--pine)
 input::placeholder{color:#5b6f6a;opacity:1}
 .btn{display:inline-block;font:600 1.05rem Inter,sans-serif;background:var(--tan);color:var(--pine);border:0;border-radius:10px;padding:14px 26px;min-height:52px;cursor:pointer;text-decoration:none}.btn:hover{background:#ffb081}
 form .btn{grid-column:1/-1;justify-self:start}
-.free{font-size:.95rem;margin-top:14px}
+.free{font-size:1rem;margin-top:18px;max-width:34em}.free strong{color:#fff;font-weight:600}
 /* live preview: one vacancy, three versions */
 .demo{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
 .po{background:var(--tan);color:var(--pine);border-radius:6px;aspect-ratio:4/5;padding:22px 20px 0;display:flex;flex-direction:column;overflow:hidden;grid-row:span 2}
@@ -67,9 +67,9 @@ footer{background:var(--pine);color:#dcebe6;padding:30px 0}footer a{color:#fff}f
 <body>
 <header><div class="w"><nav aria-label="Main"><a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#10403b"/><path d="M12 8h16v24H12z" fill="#fff"/><path d="M12 8h16v9H12z" fill="#ff9a5c"/><path d="M15 21.500h10M15 26h7" stroke="#10403b" stroke-width="2.200"/></svg>JobPost Studio</a><a class="x" href="#get">What you get</a><a class="x" href="#checks">Checks</a><a href="studio.html">Open the studio</a></nav>
 <div class="hero"><div><h1>One vacancy. Every version you need.</h1>
-<p class="l">Fill in the details once. Get the text for your website, job boards, LinkedIn and WhatsApp, and a poster to match.</p>
+<p class="l">Fill in the details once. Get the text for your website, job boards, LinkedIn and WhatsApp, and a poster with its caption.</p>
 <form id="f"><label>Job title<input id="t" maxlength="70" autocomplete="off" placeholder="Office Coordinator"></label><label>City and country<input id="l" maxlength="70" autocomplete="off" placeholder="Jeddah, Saudi Arabia"></label><button class="btn">Start this job post</button></form>
-<p class="free">Free, with no login. For any job, in any field.</p></div>
+<p class="free"><strong>Your details stay with you.</strong> There is no AI inside and no login. Your posts and logo stay in your browser and aren't sent anywhere.</p></div>
 <div class="demo" aria-label="Preview of your vacancy"><div class="po" dir="auto"><i>We're hiring</i><b id="d1"></b><span id="d2"></span><em>Apply today</em></div>
 <div class="card gg"><small>In Google</small><b id="d3" dir="auto"></b><span id="d4"></span></div>
 <div class="card wa"><small>On WhatsApp</small><b id="d5" dir="auto"></b><br><span id="d6" dir="auto"></span></div></div></div></div></header>
@@ -79,10 +79,10 @@ footer{background:var(--pine);color:#dcebe6;padding:30px 0}footer a{color:#fff}f
 <div><dt>Job boards</dt><dd>A complete post with headings and bullets, ready for Bayt, Indeed, LinkedIn Jobs or Tes.</dd></div>
 <div><dt>LinkedIn</dt><dd>A shorter post for your feed.</dd></div>
 <div><dt>WhatsApp</dt><dd>A brief message that is easy to forward.</dd></div>
-<div><dt>Posters</dt><dd>Your logo, colours and photo, in four sizes for feeds, stories and WhatsApp Status.</dd></div></dl></div></section>
+<div><dt>Posters and captions</dt><dd>A poster with your logo, colours and photo, plus the caption to post with it on LinkedIn, Facebook, Instagram or WhatsApp.</dd></div></dl></div></section>
 <section class="chk" id="checks"><div class="w"><div><h2>It notices what's missing</h2><p class="in">Before you post, the studio points out gaps, vague phrases and words that could shut good people out. Every suggestion is yours to take or leave.</p></div>
 <div class="fix"><p><del>URGENT! Receptionist needed 2027</del><strong>Receptionist</strong></p><p><del>Native English speaker</del><strong>Fluent English</strong></p><p><del>Fast-paced environment</del><strong>About 40 customers each shift</strong></p></div></div></section>
-<section><div class="w why"><h2>Made by someone who hires</h2><p>JobPost Studio is created by <a href="https://mirasanjuan.github.io/">Mira San Juan</a>, who works in recruitment and builds simple tools that make everyday work lighter.</p><p>There is no AI inside. Your posts and logo stay in your browser and aren't sent anywhere. If you'd like AI to polish the wording, the studio gives you a prompt to copy into the tool you already use.</p><a class="btn" href="studio.html">Open the studio</a></div></section>
+<section><div class="w why"><h2>Made by someone who hires</h2><p>JobPost Studio is created by <a href="https://mirasanjuan.github.io/">Mira San Juan</a>, who works in recruitment and builds simple tools that make everyday work lighter.</p><p>It's free, and it works for any job in any field. If you'd like AI to polish the wording, the studio gives you a prompt to copy into the tool you already use.</p><a class="btn" href="studio.html">Open the studio</a></div></section>
 </main>
 <footer><div class="w"><span>JobPost Studio, by <a href="https://mirasanjuan.github.io/">Mira San Juan</a></span><span>© 2026</span></div></footer>
 <script>

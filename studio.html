@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JobPost Studio: create a job post</title>
-<meta name="description" content="Fill in the details once. Get a job post for your website, job boards, LinkedIn and WhatsApp, and a poster to match. Free, no login.">
+<meta name="description" content="Fill in the details once. Get a job post for your website, job boards, LinkedIn and WhatsApp, and a poster with its caption. Free, no login.">
 <link rel="canonical" href="https://mirasanjuan.github.io/jobpost-studio/studio.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mirasanjuan.github.io/jobpost-studio/studio.html">
 <meta property="og:title" content="JobPost Studio: create a job post">
-<meta property="og:description" content="Fill in the details once. Get a job post for your website, job boards, LinkedIn and WhatsApp, and a poster to match. Free, no login.">
+<meta property="og:description" content="Fill in the details once. Get a job post for your website, job boards, LinkedIn and WhatsApp, and a poster with its caption. Free, no login.">
 <meta property="og:image" content="https://mirasanjuan.github.io/jobpost-studio/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -52,12 +52,13 @@ textarea{display:block;resize:vertical;line-height:1.5}
 .two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px;margin-top:14px}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px 14px;align-items:end;align-content:start}.g>*{grid-column:span 6;min-width:0}.g>.f{grid-column:1/-1}.g>.t{grid-column:span 2}.g>.q{grid-column:span 3}.g>.h{grid-column:span 4}
 .g>.eight{grid-column:span 8}.ws{font-size:.9rem;line-height:1.45;margin-top:4px}
-.wf{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0}.wp{border-top:1px solid var(--line);padding:12px 0}.wh{display:flex;justify-content:space-between;align-items:center;gap:12px}.paper .wh h3{margin:0}.wt{color:var(--navy);font-weight:500;margin-top:5px}
+.wf{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0}.wp{border-top:1px solid var(--line);padding:12px 0}.wh .chip{flex:none}.wh{display:flex;justify-content:space-between;align-items:center;gap:12px}.paper .wh h3{margin:0}.wt{color:var(--navy);font-weight:500;margin-top:5px}
 .paper pre.code{font:400 .82rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--mist);border-radius:8px;padding:12px;margin-top:8px;max-height:210px;overflow:auto}
 .need{background:#ffeee2;color:var(--navy);border-radius:9px;padding:10px 14px;margin-bottom:12px;font-weight:500}
 .paper canvas{display:block;max-width:100%;max-height:100%;margin:auto;box-shadow:0 0 0 1px var(--line)}.s3 #tabs{display:none}.s3 .paper{margin-top:0;padding:14px}.paper .wp:first-child{border:0;padding-top:0}
+.s3 .paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px}.pc,.cc{min-width:0;min-height:0}.cc{display:flex;flex-direction:column;gap:6px}.cc label{margin:0}.cc textarea{flex:1 1 120px;min-height:120px;resize:none;line-height:1.45;font-size:.95rem}.cc .ws{margin:0}.cc .old{background:#ffeee2;color:var(--navy);border-radius:8px;padding:7px 10px}.cc .lk{align-self:flex-start;min-height:32px;padding:2px 0}.cc summary{cursor:pointer;font-weight:600;color:var(--navy);padding:4px 0}.cc details{flex:none;border-top:1px solid var(--line);padding-top:4px}.cc details .wt{font-size:.9rem;font-weight:400;max-height:110px;overflow:auto;margin:6px 0}
 .vh{position:absolute;opacity:0;width:1px!important;height:1px;min-height:0;padding:0}.up{position:relative}.up label{display:inline-flex;align-items:center;margin:0;cursor:pointer}.vh:focus-visible+label{outline:3px solid var(--coral);outline-offset:2px}.upl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.upl .ws{margin:0;flex:1 1 220px}.upl .up{flex:none}
-.sw{align-items:center}.swb{width:46px;height:42px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1px #849d97}.swb[aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}.g .cl{display:flex;align-items:center;gap:7px;margin:0 0 0 8px}.g .cl input{width:46px;padding:3px;min-height:42px}
+.sw{align-items:center}.swb{width:32px;height:42px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1px #849d97}.swb[aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}.g .cl{display:flex;align-items:center;gap:7px;margin:0 0 0 4px}.g .cl input{width:46px;padding:3px;min-height:42px}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 1.25rem Bricolage,sans-serif;color:var(--navy)}.logo svg{width:30px;height:30px}
 /* sections */
 .hint{margin-bottom:12px}
@@ -104,13 +105,13 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 nav{padding:10px 0 0}.head{display:flex;gap:22px;align-items:baseline;padding:2px 0 0}.head h1{font-size:2.2rem;white-space:nowrap}.head p{margin:0}
 main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
 .two{flex:1;min-height:0}#left,#paper{overflow-y:auto;min-height:0}#left{padding:3px 8px 12px 3px;margin:0 -4px 0 -3px}
-.pv{min-height:0}#paper{flex:0 1 auto}.s3 #paper{flex:1 1 0;overflow:hidden}.bar2{margin-top:12px}
+.pv{min-height:0}#paper{flex:0 1 auto}.s3 #paper{flex:1 1 0;overflow:hidden;grid-template-rows:minmax(0,1fr)}.pc{height:100%}.cc{overflow-y:auto;padding:3px}.two.s3{grid-template-columns:minmax(0,.66fr) minmax(0,1fr)}.bar2{margin-top:12px}
 }
 @media(min-width:861px) and (max-height:800px){.g{gap:9px 14px}.g label,.g .lb{margin-bottom:3px;font-size:.92rem}.g input,.g select{min-height:40px;padding:6px 10px}.g .chip{min-height:38px;padding:5px 11px}}
 @media(max-width:860px){.w,main{padding-left:20px;padding-right:20px}.head h1{font-size:2.5rem}.two{grid-template-columns:minmax(0,1fr)}
 .steps{gap:8px 6px}.steps .chip{padding:7px 8px;font-size:.86rem}.steps .sp{flex-basis:100%;height:0}.steps label{font-size:.86rem}.steps select{flex:1;max-width:none;min-width:0}.s2 #jump{display:block}body.later .priv{display:none}
 .g>*,.g>.h{grid-column:1/-1}.g>.t{grid-column:span 4}.g>.q{grid-column:span 6}
-.pv{display:none}.s2 .pv,.s3 .pv{display:flex;order:-1}.g>.eight{grid-column:1/-1}.tabs{overflow-x:auto;gap:16px}.tabs button{white-space:nowrap}.paper canvas{max-height:60dvh}.wf{grid-template-columns:1fr}#nav2{gap:8px}#nav2 .btn{padding:9px 13px}.paper{padding:20px 18px}
+.pv{display:none}.s2 .pv,.s3 .pv{display:flex;order:-1}.g>.eight{grid-column:1/-1}.tabs{overflow-x:auto;gap:16px}.tabs button{white-space:nowrap}.s3 .paper{grid-template-columns:minmax(0,1fr)}.paper canvas{max-height:60dvh}.cc textarea{min-height:260px;flex:none}.wf{grid-template-columns:1fr}#nav2{gap:8px}#nav2 .btn{padding:9px 13px}.paper{padding:20px 18px}
 .bar2{flex-wrap:wrap}.priv{flex-basis:100%;order:2}#nav2{width:100%;justify-content:space-between}
 .ck li{grid-template-columns:1fr}.ck .do{margin-top:6px}}
 html.framed nav,html.framed .home,html.framed .head{display:none}
@@ -121,7 +122,7 @@ html.framed nav,html.framed .home,html.framed .head{display:none}
 <div class="w"><nav aria-label="Main"><a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#10403b"/><path d="M12 8h16v24H12z" fill="#fff"/><path d="M12 8h16v9H12z" fill="#ff9a5c"/><path d="M15 21.500h10M15 26h7" stroke="#10403b" stroke-width="2.200"/></svg>JobPost Studio</a><a href="./">Home</a></nav>
 <header class="head"><h1>Create a job post</h1><p>For any job, in any field. Fill in what you know and skip what you don't.</p></header></div>
 <main>
-<div class="steps" id="steps"><button type="button" class="chip">1. The basics</button><button type="button" class="chip">2. The details</button><button type="button" class="chip">3. Check and copy</button><button type="button" class="chip">4. Poster</button><span class="sp"></span><label for="from">Start from</label><select id="from"></select><button type="button" class="chip" id="keep">Save as template</button></div>
+<div class="steps" id="steps"><button type="button" class="chip">1. The basics</button><button type="button" class="chip">2. The details</button><button type="button" class="chip">3. Check and copy</button><button type="button" class="chip">4. Poster and caption</button><span class="sp"></span><label for="from">Start from</label><select id="from"></select><button type="button" class="chip" id="keep">Save as template</button></div>
 <div id="msg" role="status" hidden></div>
 <div class="two" id="two"><div id="left"></div>
 <div class="pv"><button type="button" class="lk" id="jump"></button><div class="tabs" id="tabs" role="group" aria-label="Version of the post"></div><div class="paper" id="paper" tabindex="0" role="region" aria-label="Preview of your post"></div><p class="cap" id="cap"></p></div></div>
@@ -170,11 +171,11 @@ const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return 
 /* The studio keeps its own drafts, apart from the Job Post Builder. Anything saved before the split is copied once */
 try{[['job-post',KEY],['job-post-templates',TK]].forEach(([o,n])=>{const v=localStorage.getItem(o);if(v&&!localStorage.getItem('jobpost-studio-split')&&!localStorage.getItem(n))localStorage.setItem(n,v)});localStorage.setItem('jobpost-studio-split','1')}catch(e){}
 let uid=1;const sec=(k,t)=>({id:uid++,k,h:'',t:t||'',list:!!KINDS[k].list,off:false});
-const make=(b,s)=>({b:Object.assign({title:'',org:'',loc:'',work:'',type:[],hours:'',start:'',cur:'',lo:'',hi:'',per:'per month',pay:'',close:'',apply:'',site:'',posted:''},clone(b||{})),s:[...CORE,...Object.keys(s||{}).filter(k=>!KINDS[k].core)].map(k=>sec(k,s&&s[k]===1?KINDS[k].t:s&&s[k])),tone:0,skip:[]});
+const make=(b,s)=>({b:Object.assign({title:'',org:'',loc:'',work:'',type:[],hours:'',start:'',cur:'',lo:'',hi:'',per:'per month',pay:'',close:'',apply:'',site:'',posted:''},clone(b||{})),s:[...CORE,...Object.keys(s||{}).filter(k=>!KINDS[k].core)].map(k=>sec(k,s&&s[k]===1?KINDS[k].t:s&&s[k])),tone:0,skip:[],caps:{}});
 let D=make(EX.b,EX.s),isEx=true,step=0,open=null,ver=0,undo=null,TPL=[];
 const good=d=>d&&d.b&&Array.isArray(d.b.type)&&Array.isArray(d.s)&&d.s.every(x=>x&&KINDS[x.k]&&typeof x.t==='string')&&Array.isArray(d.skip);
 const renum=d=>{d.s.forEach(x=>x.id=uid++);d.b=Object.assign(make().b,d.b);return d};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(good(s)){D=renum(s);isEx=false}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(good(s)){D=renum(s);if(!D.caps||typeof D.caps!=='object')D.caps={};isEx=false}}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(TK));if(Array.isArray(s))TPL=s.filter(t=>t&&t.n&&good(t.d))}catch(e){}
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const touch=()=>{isEx=false;store(KEY,D);paper()};
@@ -344,9 +345,11 @@ function website(P){const m=lacks(),parts=[],G=el('div','wf');
  const z=el('p','ws'),a=el('a','',"Google's free test");a.href='https://search.google.com/test/rich-results';a.target='_blank';a.rel='noopener';z.append('Check the finished page with ',a,'. A correct page can appear in Google\'s job results, but Google decides. Take the page down when the job closes.');P.append(z)}
 /* POSTER */
 const PK='jobpost-poster',SIZES=[['Portrait','Instagram, Facebook, LinkedIn',1080,1350],['Square','Any feed',1080,1080],['Story','Stories and WhatsApp Status',1080,1920],['Wide','LinkedIn, Facebook, email',1200,628]];
+/* EDIT THE PLACES HERE: name, best poster size, caption limit, what to do next */
+const TO=[['LinkedIn',0,3000,'Add the poster to a new LinkedIn post, then paste the caption.'],['Facebook',0,0,'Add the poster to a new Facebook post, then paste the caption.'],['Instagram',0,2200,'Add the poster to a new Instagram post, then paste the caption.'],['WhatsApp',2,0,'Add the poster to your Status or a chat, then paste the caption.']];
 const LOOKS=['Colour','Light','Photo'],PAIRS=[['#10403b','#ff9a5c'],['#1f2a5c','#ffd23f'],['#7a1f3d','#ffc9b0'],['#22252b','#7fe0c3'],['#0b5fa5','#ffe08a'],['#5b2a86','#ffb8e0']];
-let Z={look:0,size:0,a:PAIRS[0][0],b:PAIRS[0][1],kick:'',list:'must',end:'',logo:''},logo=null,photo=null,cut='';
-try{const s=JSON.parse(localStorage.getItem(PK));if(s&&typeof s==='object'){for(const k in Z)if(typeof s[k]===typeof Z[k])Z[k]=s[k];if(!SIZES[Z.size])Z.size=0;if(!LOOKS[Z.look])Z.look=0;for(const k of['a','b'])if(!/^#[0-9a-f]{6}$/i.test(Z[k]))Z[k]=PAIRS[0][k==='a'?0:1]}}catch(e){}
+let Z={look:0,size:0,a:PAIRS[0][0],b:PAIRS[0][1],kick:'',list:'must',end:'',logo:'',to:0},logo=null,photo=null,cut='',shown=0;
+try{const s=JSON.parse(localStorage.getItem(PK));if(s&&typeof s==='object'){for(const k in Z)if(typeof s[k]===typeof Z[k])Z[k]=s[k];if(!SIZES[Z.size])Z.size=0;if(!LOOKS[Z.look])Z.look=0;if(!TO[Z.to])Z.to=0;for(const k of['a','b'])if(!/^#[0-9a-f]{6}$/i.test(Z[k]))Z[k]=PAIRS[0][k==='a'?0:1]}}catch(e){}
 const pic=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 if(Z.logo)pic(Z.logo).then(i=>{logo=i;if(step===3)draw()}).catch(()=>{Z.logo=''});
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
@@ -382,33 +385,59 @@ function poster(cv,size){const[,,W,H]=SIZES[size],c=cv.getContext('2d');cv.width
   return{o,h:o.reduce((s,q)=>s+q.gap+q.ls.length*q.lh,0),t:o[1].ls.length}};
  let n=Math.min(all.length,wide?2:story?5:4),best;for(;;n--){for(let k=1.35;k>=(wide?.8:.72);k-=.03){const q=fit(k,n);if(q.h<=room&&q.t<=(wide?3:5)){best=q;break}}if(best||n<=0)break}
  cut=n<all.length&&Z.list?(n>0?`Showing the first ${n} of ${all.length} points.`:'The list is left out because there is no room for it in this size.'):'';
+ shown=best&&Z.list?Math.max(0,n):0;
  if(!best){let k=.7;do{best=fit(k,0);k-=.04}while(best.h>room&&k>.3);if(best.h>room)cut='There is too much text for this size. Shorten the title or the basics.'}
  const spare=room-best.h;y+=Math.max(0,Math.min(spare/2,story?spare/2:spare*.45));
  best.o.forEach(q=>{y+=q.gap;c.font=q.font;if(q.pill){const pw=Math.min(c.measureText(kick).width+q.sz*1.6,w);c.fillStyle=light?A:B;c.beginPath();c.roundRect(R?X-pw:X,y,pw,q.lh,q.lh/2);c.fill();c.fillStyle=on(light?A:B);c.fillText(kick,R?X-q.sz*.8:X+q.sz*.8,y+q.lh*.66,pw-q.sz*1.6);y+=q.lh;return}
   const ind=q.b?q.sz*1.15*(R?-1:1):0;q.ls.forEach((l,i)=>{const by=y+q.lh*i+q.lh/2+q.sz*.35;if(q.b&&!i){c.fillStyle=light?A:B;c.beginPath();c.arc(X+(R?-1:1)*q.sz*.36,by-q.sz*.33,q.sz*.2,0,7);c.fill()}c.fillStyle=q.col;c.fillText(l,X+ind,by)});y+=q.ls.length*q.lh})}
 const fonts=()=>Promise.all([`800 80px Bricolage`,`700 40px Bricolage`,`400 30px Inter`,`500 30px Inter`,`600 30px Inter`].map(f=>document.fonts.load(f))).catch(()=>{});
-function posterView(P){const cv=el('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label',`Poster preview: ${val('title')||'no job title yet'}`);P.append(cv);const go=()=>{poster(cv,Z.size);const[n,,w,h]=SIZES[Z.size];$('cap').textContent=`${n}, ${w} x ${h} pixels. ${cut}`};go();fonts().then(()=>{if(cv.isConnected)go()})}
+/* CAPTIONS: they add what the poster leaves out */
+const hasURL=s=>/(https?:\/\/|www\.)\S+|\b[\w-]+(\.[\w-]+)+\/\S+/i.test(s),hasMail=s=>/\S+@\S+\.\S+/.test(s);
+function caption(to){if(to===3)return short(true);
+ const F=D.tone,T=val('title'),w=where(),city=w.city||val('loc'),o=[],a=get('about'),say1=a?lines(a.t).join(' '):'',first=(say1.match(/^.*?[.!?\u061f](?=\s|$)/)||[say1])[0];
+ o.push((F?'Vacancy: ':"We're hiring: ")+T+(D.b.work==='Remote'?' (remote)':city?(rtl(T)?'\u060c ':', ')+city:''));
+ if(say1)o.push('',to===2?first:say1);
+ const all=['offer','duties','must'],ks=to===0?['duties','must','offer']:all.filter(k=>k!==Z.list).slice(0,to===1?2:1),m=[5,4,3][to];
+ ks.forEach(k=>{const x=get(k);if(x)o.push('',head(x)+':',...lines(x.t).slice(0,m).map(l=>'\u2022 '+l))});
+ const f=[['Employer',val('org')],...facts().filter(x=>x[0]!=='Apply by'&&(to!==2||['Location','Job type','Pay'].includes(x[0])))].filter(x=>x[1]);if(f.length)o.push('',...f.map(x=>x.join(': ')));
+ let ap=val('apply');if(to===2&&hasURL(ap)&&!hasMail(ap))ap='Use the link in our bio to apply.';const c=date(D.b.close);
+ if(ap||c)o.push('',applyH());if(ap)o.push(ap);if(c)o.push('Apply by '+c+'.');
+ const h=[...new Set(['#Hiring',T&&tag(T),w.city&&tag(w.city),...(to===2?['#JobVacancy','#Careers']:[])])].filter(x=>x&&x.length>1);if(to!==1)o.push('',h.join(' '));
+ return o.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+const mine=()=>(D.caps||{})[Z.to],capText=()=>mine()?mine().t:caption(Z.to);
+function altText(){const e=s=>s&&(/[.!?]$/.test(s)?s:s+'.'),L=Z.list&&get(Z.list),p=[`Job poster: ${Z.kick.trim()||"We're hiring"}`.replace(/[.!]?$/,'.'),e((val('title')||'Job title')+(val('org')?', '+val('org'):'')),e(place()),e(D.b.type.join(', ')),e(pay())];
+ const t=L&&shown?`${head(L)}: ${lines(L.t).slice(0,shown).join('; ')}.`:'',z=[e(Z.end.trim()||val('apply')),D.b.close?`Apply by ${date(D.b.close)}.`:''];return[...p,t,...z].filter(Boolean).join(' ')}
+function posterView(P){const cv=el('canvas'),A=el('div','pc'),B=el('div','cc'),name=TO[Z.to][0];cv.setAttribute('role','img');A.append(cv);P.append(A,B);
+ const top=el('div','wh'),lb=el('label','',`Caption for ${name}`),t=el('textarea'),info=el('p','ws'),note=el('p','ws old'),ds=el('details'),al=el('p','wt'),again=btn('lk','Start again from my details',()=>{const old=clone(D);delete D.caps[Z.to];store(KEY,D);paper();say('The caption was written again from your details.',old)});
+ lb.htmlFor=t.id='capt';t.dir='auto';t.maxLength=5000;t.value=capText();top.append(lb,btn('chip','Copy',()=>copy(t.value,'','Caption copied.')));
+ const count=()=>{const n=t.value.length,m=TO[Z.to][2];info.textContent=(m?`${n.toLocaleString('en-US')} of ${m.toLocaleString('en-US')} characters`:`${n.toLocaleString('en-US')} characters`)+(m&&n>m?'. Too long: please shorten it.':'')+(Z.to===2&&/link in our bio/i.test(t.value)?'. Remember to put the link in your bio.':'');again.hidden=!mine();
+  note.hidden=!(mine()&&mine().base!==caption(Z.to));note.textContent='The job details changed after you edited this caption. Check it before you post.'};
+ t.oninput=()=>{(D.caps=D.caps||{})[Z.to]={t:t.value,base:caption(Z.to)};isEx=false;store(KEY,D);count()};count();
+ const sm=el('summary','','Image description (alt text)');ds.append(sm,el('p','ws',"For people who can't see the poster. Paste it where the app asks for alt text."),al,btn('chip','Copy',()=>copy(al.textContent,'','Image description copied.')));if(Z.to===3)ds.hidden=true;
+ B.append(top,note,t,info,again,ds);
+ const go=()=>{poster(cv,Z.size);const[n,,w,h]=SIZES[Z.size];$('cap').textContent=`${n}, ${w} x ${h} pixels. ${cut}`;al.textContent=altText();cv.setAttribute('aria-label','Poster preview. '+al.textContent)};go();fonts().then(()=>{if(cv.isConnected)go()})}
 const keepZ=()=>{const ok=store(PK,Z);paper();return ok};
 function file(l,id,fn){const d=el('div','up'),i=el('input'),b=el('label','chip',l);i.type='file';i.accept='image/png,image/jpeg,image/webp,image/svg+xml';i.id=id;i.className='vh';b.htmlFor=id;i.onchange=async()=>{const f=i.files[0];if(!f)return;const u=URL.createObjectURL(f);try{fn(await pic(u))}catch(e){say("That picture couldn't be opened. Try a PNG or JPG file.")}i.value='';setTimeout(()=>URL.revokeObjectURL(u),3000)};d.append(i,b);return d}
 function posterForm(L){const G=el('div','g'),pick=(l,opts,cur,fn,cls)=>{const d=el('div',cls||'f'),r=el('div','chips');d.setAttribute('role','group');d.setAttribute('aria-label',l);d.append(el('span','lb',l));opts.forEach(([t,v],i)=>{const b=btn('chip',t,()=>{fn(v);keepZ();draw();const e=$('left').querySelector(`[aria-label="${l}"]`);if(e)e.querySelectorAll('.chip')[i].focus({preventScroll:true})});b.setAttribute('aria-pressed',cur===v);r.append(b)});d.append(r);G.append(d)};
- pick('Size',SIZES.map((s,i)=>[s[0],i]),Z.size,v=>Z.size=v);G.lastChild.append(el('p','ws','Good for: '+SIZES[Z.size][1]+'.'));
+ pick('Where are you posting?',TO.map((s,i)=>[s[0],i]),Z.to,v=>{Z.to=v;Z.size=TO[v][1]});
+ pick('Poster size',SIZES.map((s,i)=>[s[0],i]),Z.size,v=>Z.size=v);
  pick('Design',LOOKS.map((s,i)=>[s,i]),Z.look,v=>Z.look=v);
- if(Z.look===2){const d=el('div','f upl');d.append(file(photo?'Change the photo':'Add a photo','p-photo',i=>{photo=i;draw()}),el('p','ws','Use a picture you own or have permission to use, and ask the people in it.'));G.append(d)}
+ const dz=G.lastChild.querySelector('.chips');if(Z.look===2)dz.append(file(photo?'Change photo':'Add a photo','p-photo',i=>{photo=i;draw()}));
  const cs=el('div','f'),r=el('div','chips sw');cs.append(el('span','lb','Colours'));PAIRS.forEach(([a,b],i)=>{const x=btn('swb','',()=>{Z.a=a;Z.b=b;keepZ();draw()});x.setAttribute('aria-label','Colour pair '+(i+1));x.setAttribute('aria-pressed',Z.a===a&&Z.b===b);x.style.background=`linear-gradient(120deg,${a} 60%,${b} 60%)`;r.append(x)});
- [['a','Main'],['b','Second']].forEach(([k,l])=>{const b=el('label','cl',l),i=el('input');i.type='color';i.value=Z[k];i.oninput=()=>{Z[k]=i.value;keepZ()};b.append(i);r.append(b)});cs.append(r);G.append(cs);
- const lg=el('div','f upl');lg.append(file(logo?'Change the logo':'Add your logo','p-logo',i=>{const s=Math.min(1,600/Math.max(i.width||600,i.height||600)),c=el('canvas');c.width=Math.max(1,(i.width||600)*s);c.height=Math.max(1,(i.height||600)*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);Z.logo=c.toDataURL('image/png');pic(Z.logo).then(j=>{logo=j;keepZ();draw()})}));if(logo)lg.append(btn('lk','Remove the logo',()=>{logo=null;Z.logo='';keepZ();draw()}));G.append(lg);
+ [['a','Main'],['b','2nd']].forEach(([k,l])=>{const b=el('label','cl',l),i=el('input');i.type='color';i.value=Z[k];i.oninput=()=>{Z[k]=i.value;keepZ()};b.append(i);r.append(b)});cs.append(r);G.append(cs);
+ dz.append(file(logo?'Change logo':'Add your logo','p-logo',i=>{const s=Math.min(1,600/Math.max(i.width||600,i.height||600)),c=el('canvas');c.width=Math.max(1,(i.width||600)*s);c.height=Math.max(1,(i.height||600)*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);Z.logo=c.toDataURL('image/png');pic(Z.logo).then(j=>{logo=j;keepZ();draw()})}));if(logo)dz.append(btn('lk','Remove logo',()=>{logo=null;Z.logo='';keepZ();draw()}));if(Z.look===2)G.append(el('p','f ws','Use a picture you own or have permission to use, and ask the people in it.'));
  const t=(k,l,ph,cls)=>{const d=el('div',cls),b=el('label','',l),i=el('input');b.htmlFor=i.id='p-'+k;i.value=Z[k];i.placeholder=ph;i.maxLength=140;i.dir='auto';i.oninput=()=>{Z[k]=i.value;keepZ()};d.append(b,i);G.append(d)};
  t('kick','Top line',"We're hiring",'h');t('end','How to apply on the poster',val('apply')||'Example: Apply at www.example.com','eight');
  pick('List on the poster',[['Requirements','must'],['Duties','duties'],['Benefits','offer'],['No list','']],Z.list,v=>Z.list=v);
  L.append(G)}
 async function save(size){await fonts();const cv=el('canvas');poster(cv,size);const b=await new Promise(r=>cv.toBlob(r,'image/png'));if(!b)throw 0;const a=el('a');a.href=URL.createObjectURL(b);a.download=(slug()||'job-poster')+'-'+SIZES[size][0].toLowerCase()+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
-const saveOne=()=>save(Z.size).then(()=>say('Poster saved to your downloads.')).catch(()=>say("The poster couldn't be saved. Try another browser."));
+const saveBoth=async()=>{const ok=await copy($('capt').value,'','Caption copied.');try{await save(Z.size);say(ok?'Poster saved to your downloads and caption copied. '+TO[Z.to][3]:'Poster saved to your downloads. Your browser blocked copying, so select the caption and copy it yourself.')}catch(e){say("The poster couldn't be saved. Try another browser.")}};
 const saveAll=async()=>{try{for(let i=0;i<4;i++){await save(i);await new Promise(r=>setTimeout(r,400))}say('All four sizes saved. If you see only one, allow multiple downloads in your browser.')}catch(e){say("The posters couldn't be saved. Try another browser.")}paper()};
 /* COPY */
 async function copy(t,html,done){let ok=false;
  try{if(html&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})])}else await navigator.clipboard.writeText(t);ok=true}catch(e){}
  if(!ok){const h=e=>{e.preventDefault();e.clipboardData.setData('text/plain',t);if(html)e.clipboardData.setData('text/html',html);ok=true};document.addEventListener('copy',h);try{document.execCommand('copy')}catch(e){}document.removeEventListener('copy',h)}
- say(ok?done:'Your browser blocked copying. Select the text in the preview and copy it yourself.')}
+ say(ok?done:'Your browser blocked copying. Select the text in the preview and copy it yourself.');return ok}
 /* START FROM, TEMPLATES, MESSAGES */
 let tm;function say(t,old){const M=$('msg');clearTimeout(tm);M.textContent='';M.append(el('span','',t));M.hidden=false;
  if(old){const was=isEx;M.append(btn('','Undo',()=>{D=old.D||old;isEx=!!old.ex;open=null;if(isEx){try{localStorage.removeItem(KEY)}catch(e){}}else store(KEY,D);M.hidden=true;draw()}))}
@@ -426,16 +455,16 @@ $('from').onchange=()=>{const v=$('from').value;if(!v)return;$('from').value='';
  if(isEx||v==='blank'){try{localStorage.removeItem(KEY)}catch(e){}}else store(KEY,D);
  step=0;open=null;draw();say(m,old)};
 $('keep').onclick=()=>{const M=$('msg');clearTimeout(tm);M.textContent='';const l=el('label','','Template name'),i=el('input');l.htmlFor=i.id='tn';i.maxLength=50;i.value=val('title');
- const go=()=>{const n=i.value.trim();if(!n){i.focus();return}const d=clone(D);d.b.close='';d.b.posted='';d.skip=[];const at=TPL.findIndex(t=>t.n.toLowerCase()===n.toLowerCase());if(at<0)TPL.push({n,d});else TPL[at]={n,d};const ok=store(TK,TPL);menu();say(ok?`Template "${n}" ${at<0?'saved':'updated'}. Find it under "Start from" in this browser.`:"This browser doesn't allow saving, so the template will be gone when you close the page.")};
+ const go=()=>{const n=i.value.trim();if(!n){i.focus();return}const d=clone(D);d.b.close='';d.b.posted='';d.caps={};d.skip=[];const at=TPL.findIndex(t=>t.n.toLowerCase()===n.toLowerCase());if(at<0)TPL.push({n,d});else TPL[at]={n,d};const ok=store(TK,TPL);menu();say(ok?`Template "${n}" ${at<0?'saved':'updated'}. Find it under "Start from" in this browser.`:"This browser doesn't allow saving, so the template will be gone when you close the page.")};
  i.onkeydown=e=>{if(e.key==='Enter')go();if(e.key==='Escape')M.hidden=true};M.append(l,i,btn('chip','Save',go),btn('','Cancel',()=>{M.hidden=true;$('keep').focus()}));M.hidden=false;i.focus();i.select()};
 /* DRAW */
 function draw(){const L=$('left'),same=L.dataset.s===String(step),y=L.scrollTop;L.textContent='';L.dataset.s=step;$('two').className='two s'+step;
  [...$('steps').children].slice(0,4).forEach((b,i)=>b.setAttribute('aria-pressed',i===step));[basics,details,review,posterForm][step](L);L.scrollTop=same?y:0;
  $('prev').hidden=!step;document.body.classList.toggle('later',step>0);$('jump').hidden=true;if(step===2){const n=checks().length;$('jump').hidden=!n;$('jump').textContent=n===1?'See 1 suggestion below':`See ${n} suggestions below`}label();paper()}
-function label(){$('alt').hidden=step<2;$('alt').textContent=step===2?'Make a poster':'Save all 4 sizes';$('next').textContent=step===3?'Save poster':step<2?['Next: the details','Next: check and copy'][step]:'Copy '+['job board post','LinkedIn post','WhatsApp message','everything for my web team'][ver]}
+function label(){$('alt').hidden=step<2;$('alt').textContent=step===2?'Poster and caption':'Save all 4 sizes';$('next').textContent=step===3?'Save poster and copy caption':step<2?['Next: the details','Next: check and copy'][step]:'Copy '+['job board post','LinkedIn post','WhatsApp message','everything for my web team'][ver]}
 function go(n){step=n;open=null;draw();$('paper').scrollTop=0;if(innerWidth<=860)$('steps').scrollIntoView({block:'start'})}
 [...$('steps').children].slice(0,4).forEach((b,i)=>b.onclick=()=>go(i));
-$('prev').onclick=()=>go(step-1);$('jump').onclick=()=>$('left').querySelector('.ck').scrollIntoView({block:'start'});$('alt').onclick=()=>step===2?go(3):saveAll();$('next').onclick=()=>step===3?saveOne():step<2?go(step+1):ver===3?copy(pack(),'','Copied as one message. Send it to the person who updates your website.'):ver?copy(short(ver===2),'','Copied. Paste it into '+(ver===2?'WhatsApp.':'LinkedIn.')):copy(plain(),rich(),'Copied. Paste it into the job board or Word.');
+$('prev').onclick=()=>go(step-1);$('jump').onclick=()=>$('left').querySelector('.ck').scrollIntoView({block:'start'});$('alt').onclick=()=>step===2?go(3):saveAll();$('next').onclick=()=>step===3?saveBoth():step<2?go(step+1):ver===3?copy(pack(),'','Copied as one message. Send it to the person who updates your website.'):ver?copy(short(ver===2),'','Copied. Paste it into '+(ver===2?'WhatsApp.':'LinkedIn.')):copy(plain(),rich(),'Copied. Paste it into the job board or Word.');
 VER.forEach((v,i)=>$('tabs').append(btn('',v[0],()=>{ver=i;$('paper').scrollTop=0;label();paper()})));
 menu();
 /* A job title and place sent from the front page */
